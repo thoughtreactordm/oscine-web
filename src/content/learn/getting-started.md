@@ -41,9 +41,7 @@ Hover the seek bar to see the time at that point before you click.
 
 ## The Stage and Zen mode
 
-**Now Playing** is the Stage: one record, artwork as large as the window allows, and no sidebar to browse. It's where you land when you want to sit with what's playing. When a track has lyrics, they show up beside the artwork, and synced lyrics scroll along with the song. Oscine reads them from a `.lrc` file next to the track or from the file's own tags.
-
-**Zen mode** goes further. Press **F11** or **Ctrl+Shift+Z** and Oscine goes fullscreen. The title bar, the tabs, and the player bar go away, and the Stage keeps its own play controls. Those fade out when you move the pointer off the window and come back as soon as it returns, so a screen across the room shows only the music. Press the same key again to leave, and leaving fullscreen any other way ends Zen too.
+**Now Playing** is the Stage: one record, artwork as large as the window allows, and no sidebar to browse. It's where you land when you want to sit with what's playing, with synced lyrics beside the artwork and a visualizer if you want one. Press **F11** for Zen mode, which takes the Stage fullscreen and hides everything else. [Stage](/learn/stage) covers lyrics, the thirteen visualizers, and Zen.
 
 ## Optional, later
 
@@ -54,9 +52,7 @@ Hover the seek bar to see the time at that point before you click.
 
 ## ReplayGain
 
-Volume levelling works from the ReplayGain values stored in your files. If some tracks don't have any, Oscine tells you after a scan and offers to **Measure** them. You can also start it from **Measure ReplayGain** in Settings → Audio. Measuring runs in the background and saves the results in Oscine's library, so your files stay as they are.
-
-<!-- link: point "Measure" at the ReplayGain article once S-4 (W26-8) lands -->
+Volume levelling works from the ReplayGain values stored in your files. If some tracks don't have any, Oscine tells you after a scan and offers to **Measure** them. You can also start it from **Measure ReplayGain** in Settings → Audio. Measuring runs in the background and saves the results in Oscine's library, so your files stay as they are. [ReplayGain](/learn/replaygain) has the details.
 
 ## Updating
 

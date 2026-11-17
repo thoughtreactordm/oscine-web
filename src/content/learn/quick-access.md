@@ -1,7 +1,7 @@
 ---
 title: Quick access
 description: The command palette, the Tools menu, the Quick Menu, and the shortcuts that are there on day one.
-order: 8
+order: 9
 section: App
 ---
 

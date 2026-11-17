@@ -1,7 +1,7 @@
 ---
 title: 'Tools: editing tags'
 description: Stage tag edits, review them together, then write them back, with a backup and a verified rollback.
-order: 9
+order: 10
 section: App
 ---
 
@@ -22,9 +22,7 @@ The editor opens on the fields you'll reach for most: title, artist, album artis
 
 Setting an album artist is also how you pull a compilation that's split across several "albums" back into one. The same fields show up in **Track Info**, so you can see everything a file holds without opening the editor.
 
-ReplayGain values are shown too, but you can't type them in by hand. Track Info has a **Source** row that says where each value came from: **from file**, **measured — staged**, or **measured — not in file**. To fill in tracks that have no ReplayGain, Oscine can measure them (Settings → Audio → **Measure ReplayGain**, or **Measure missing ReplayGain** in the palette).
-
-<!-- link: point "measure them" at the ReplayGain article once S-4 (W26-8) lands -->
+ReplayGain values are shown too, but you can't type them in by hand. Track Info has a **Source** row that says where each value came from: **from file**, **measured — staged**, or **measured — not in file**. To fill in tracks that have no ReplayGain, Oscine can [measure them](/learn/replaygain) (Settings → Audio → **Measure ReplayGain**, or **Measure missing ReplayGain** in the palette).
 
 ## Staged, then reviewed
 

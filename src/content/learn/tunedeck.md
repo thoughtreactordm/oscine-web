@@ -1,7 +1,7 @@
 ---
 title: Tunedeck
 description: The right-hand drawer with artist, track, related, and what's playing.
-order: 4
+order: 5
 section: App
 ---
 
@@ -19,9 +19,7 @@ The biography, the members, and the web links need online lookups turned on. The
 
 ## Track
 
-This tab has listening totals for the song and the album, the file's format, and whether the track was decoded into memory or streamed because it was over the size cap. It also shows the ReplayGain being applied right now, worked out the same way playback does it, with a **Source** row that says where the gain came from: **from file**, **measured — staged**, or **measured — not in file**. Your tags for it sit at the bottom.
-
-<!-- link: point "measured" at the ReplayGain article once S-4 (W26-8) lands -->
+This tab has listening totals for the song and the album, the file's format, and whether the track was decoded into memory or streamed because it was over the size cap. It also shows the ReplayGain being applied right now, worked out the same way playback does it, with a **Source** row that says where the gain came from: **from file**, **measured — staged**, or **measured — not in file**. [ReplayGain](/learn/replaygain) explains each one. Your tags for it sit at the bottom.
 
 ## Related
 

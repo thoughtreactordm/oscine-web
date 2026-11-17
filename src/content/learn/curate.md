@@ -1,7 +1,7 @@
 ---
 title: Curate
 description: Playlists, favorites, Discover's ten shelves, and the queue.
-order: 3
+order: 4
 section: App
 ---
 
@@ -13,7 +13,7 @@ Create a playlist, drop tracks in, and reorder them by dragging. The same song c
 
 **Discover** sits at the top of the rail, with **My Favorites** right below it. My Favorites is a live view of the songs you've hearted, so you can't delete it by accident the way you can a playlist.
 
-<!-- S-4 (W26-8): one line on Make smart / Make static and the Brief, linking to the Agent access article. Gated on W24-11. Never imply rule-based smart playlists. -->
+If you use an AI agent with Oscine, right-click a playlist and choose **Make smart** to let the agent keep it up to date from a **Brief** you write. Oscine never changes a smart playlist on its own. See [Agent access](/learn/agent-access).
 
 Star a playlist or an artist to pin it in the Quick Menu on Now Playing, so it's within reach while a record is on the Stage.
 

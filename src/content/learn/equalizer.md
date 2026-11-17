@@ -1,7 +1,7 @@
 ---
 title: 'Tools: equalizer'
 description: Shape your sound with a parametric EQ, save presets, assign them to albums and artists, or load a curve made for your headphones.
-order: 10
+order: 12
 section: App
 ---
 
