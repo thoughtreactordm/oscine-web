@@ -1,7 +1,7 @@
 ---
 title: 'Tools: ripping CDs'
 description: Rip a disc to FLAC, match it on MusicBrainz, pick the cover, and have it land in your library already tagged and named.
-order: 11
+order: 13
 section: App
 ---
 

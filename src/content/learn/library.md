@@ -33,6 +33,4 @@ What a double-click does (play now, play next, queue, or add to the open playlis
 
 Oscine plays MP3, FLAC, Ogg Vorbis, Opus, AAC (`.m4a`), and WAV. Crossfade is a duration, and zero is gapless.
 
-ReplayGain is applied from the values your files carry. For tracks without any, Oscine can measure them: after a scan it tells you how many tracks have no ReplayGain and offers to **Measure** them, and you can also start it from **Measure ReplayGain** in Settings → Audio, from the palette's **Measure missing ReplayGain**, or by right-clicking tracks and choosing **Measure ReplayGain**. It runs in the background and saves the results in Oscine's library. Your files aren't changed.
-
-<!-- link: point at the ReplayGain article once S-4 (W26-8) lands -->
+ReplayGain is applied from the values your files carry. For tracks without any, Oscine can measure them: after a scan it tells you how many tracks have no ReplayGain and offers to **Measure** them, and you can also start it from **Measure ReplayGain** in Settings → Audio, from the palette's **Measure missing ReplayGain**, or by right-clicking tracks and choosing **Measure ReplayGain**. It runs in the background and saves the results in Oscine's library. Your files aren't changed. [ReplayGain](/learn/replaygain) has the whole story.

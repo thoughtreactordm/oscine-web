@@ -1,7 +1,7 @@
 ---
 title: Stats
 description: What you actually listened to, over the range you pick, and what scrobbling sends.
-order: 7
+order: 8
 section: App
 ---
 

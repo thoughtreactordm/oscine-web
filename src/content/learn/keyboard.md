@@ -1,7 +1,7 @@
 ---
 title: Keyboard & shortcuts
 description: The command palette and its prefixes, playback and navigation keys, media keys, and what a double-click does.
-order: 12
+order: 14
 section: App
 ---
 
@@ -57,6 +57,8 @@ On Now Playing:
 |---|---|
 | **Ctrl+Shift+V** | Show or hide the visualizer |
 | **Ctrl+Shift+←** / **Ctrl+Shift+→** | Previous / next effect, while the visualizer is showing |
+
+The thirteen effects, tuning, and the other visualizer settings are in [Stage](/learn/stage).
 
 <!-- shot-pending: stage-visualizer (S-10: Linux + discrete GPU only until W23-15 passes) -->
 

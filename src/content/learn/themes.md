@@ -1,7 +1,7 @@
 ---
 title: Themes
 description: Oscine, Nocturne, High Contrast, reactive color, Noctalia, and the token editor.
-order: 5
+order: 6
 section: App
 ---
 

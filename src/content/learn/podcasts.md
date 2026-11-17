@@ -1,7 +1,7 @@
 ---
 title: Podcasts
 description: Subscribe, download, then play. A library separate from your music.
-order: 6
+order: 7
 section: App
 ---
 
