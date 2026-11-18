@@ -61,15 +61,21 @@ const pillars = [
     lead: "Oscine builds a data layer around the music you own, which gives you full control to browse, search, and edit your library without giving up speed or good looks.",
     points: [
       {
-        text: "Pick the columns you want, sort by any of them, and search the whole library as you type.",
+        title: "Columns and search",
+        icon: "i-tabler-columns",
+        description: "Pick the columns you want, sort by any of them, and search the whole library as you type.",
         to: "/features/library#library",
       },
       {
-        text: "Edit nearly any tag and review the change before it touches your files.",
+        title: "Tag editing",
+        icon: "i-tabler-tags",
+        description: "Edit nearly any tag and review the change before it touches your files.",
         to: "/features/tools#tag-editing",
       },
       {
-        text: "Measure ReplayGain on your own computer to keep the volume even across your library.",
+        title: "ReplayGain",
+        icon: "i-tabler-volume",
+        description: "Measure ReplayGain on your own computer to keep the volume even across your library.",
         to: "/features/tools#replaygain",
       },
     ],
@@ -81,15 +87,21 @@ const pillars = [
     lead: "You can have form and function. Streaming apps put a lot of care into how they look, and a player for your own music deserves the same.",
     points: [
       {
-        text: "Thirteen visualizers to fill the Stage, colored from the cover art when Reactive color is on.",
+        title: "Visualizers",
+        icon: "i-tabler-wave-sine",
+        description: "Thirteen visualizers to fill the Stage, colored from the cover art when Reactive color is on.",
         to: "/features/listening#visualizers",
       },
       {
-        text: "Synced lyrics follow along line by line.",
+        title: "Synced lyrics",
+        icon: "i-tabler-microphone-2",
+        description: "Lyrics follow along line by line as the song plays.",
         to: "/features/listening#lyrics",
       },
       {
-        text: "Zen mode hides the rest of the app and leaves you with the music.",
+        title: "Zen mode",
+        icon: "i-tabler-maximize",
+        description: "Hide the rest of the app and leave just the music on screen.",
         to: "/features/listening#stage",
       },
     ],
@@ -101,15 +113,21 @@ const pillars = [
     lead: "Themes and style customization make Oscine yours. Tune the look and feel of your player with a robust set of options and accessibility friendly colorization¹.",
     points: [
       {
-        text: "Start from a theme, then change any color in the theme editor while it checks contrast for you.",
+        title: "Theme editor",
+        icon: "i-tabler-palette",
+        description: "Start from a theme, then change any color in the theme editor while it checks contrast for you.",
         to: "/features/make-it-yours#themes",
       },
       {
-        text: "Tune each visualizer on its own, and save EQ presets that switch in for an album, artist, or playlist.",
+        title: "Visualizer and EQ tuning",
+        icon: "i-tabler-adjustments-horizontal",
+        description: "Tune each visualizer on its own, and save EQ presets that switch in for an album, artist, or playlist.",
         to: "/features/listening#equalizer",
       },
       {
-        text: "On Linux, Oscine can take its colors from your Noctalia desktop.",
+        title: "Noctalia sync",
+        icon: "i-simple-icons-linux",
+        description: "On Linux, Oscine can take its colors from your Noctalia desktop.",
         to: "/features/make-it-yours#noctalia",
       },
     ],
@@ -253,20 +271,16 @@ const exploreShots = [
                 {{ pillar.title }}
               </h3>
               <p class="mt-4 text-lg text-muted text-pretty">{{ pillar.lead }}</p>
-              <ul class="mt-7 space-y-1 border-l border-primary/25">
-                <li v-for="point in pillar.points" :key="point.to">
-                  <ULink
-                    :to="point.to"
-                    class="group/point -ml-px flex items-start gap-3 border-l-2 border-transparent py-2 pr-2 pl-4 text-default transition-colors hover:border-primary hover:text-highlighted"
-                  >
-                    <span class="text-pretty">{{ point.text }}</span>
-                    <UIcon
-                      name="i-tabler-arrow-right"
-                      class="mt-1 size-4 shrink-0 text-primary opacity-60 transition group-hover/point:translate-x-0.5 group-hover/point:opacity-100"
-                    />
-                  </ULink>
-                </li>
-              </ul>
+              <div class="mt-8 space-y-6">
+                <UPageFeature
+                  v-for="point in pillar.points"
+                  :key="point.to"
+                  :title="point.title"
+                  :description="point.description"
+                  :icon="point.icon"
+                  :to="point.to"
+                />
+              </div>
               <p
                 v-if="pillar.title === 'Personalization'"
                 class="mt-6 text-xs italic text-dimmed"
