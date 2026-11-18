@@ -193,42 +193,98 @@ const heroPoster = await getImage({ src: libraryHero, width: 1920, format: 'webp
     update()
   }
 
-  // The pillar clips: each one starts loading and playing as it nears the
-  // viewport and pauses when it leaves. With reduced motion they keep their
-  // poster until the visitor presses play, and a pause sticks.
-  for (const clip of document.querySelectorAll<HTMLVideoElement>('.pillar-video')) {
-    const button = clip.parentElement?.querySelector<HTMLButtonElement>('[data-clip-toggle]')
-    if (!button) continue
-    let choice: 'play' | 'pause' | null = null
-    let near = false
+  // The pillar clips: only one plays at a time, the on-screen clip nearest the
+  // middle of the viewport. preload="none" means the others don't download
+  // until their turn. With reduced motion they keep their poster until the
+  // visitor presses play. A pause sticks to its clip. Pressing play on a clip
+  // that isn't the central one plays it instead, until scrolling brings a
+  // different clip to the middle.
+  type Clip = {
+    video: HTMLVideoElement
+    button: HTMLButtonElement
+    choice: 'play' | 'pause' | null
+  }
+  const clips: Clip[] = []
+  for (const video of document.querySelectorAll<HTMLVideoElement>('.pillar-video')) {
+    const button = video.parentElement?.querySelector<HTMLButtonElement>('[data-clip-toggle]')
+    if (button) clips.push({ video, button, choice: null })
+  }
 
-    const reflect = () => {
-      const playing = !clip.paused
+  if (clips.length > 0) {
+    const onScreen = new Set<Clip>()
+    let central: Clip | null = null
+    let picked: Clip | null = null
+
+    const reflect = ({ video, button }: Clip) => {
+      const playing = !video.paused
       button.dataset.playing = String(playing)
       button.setAttribute('aria-label', playing ? 'Pause video' : 'Play video')
     }
     const update = () => {
-      const wanted = choice ? choice === 'play' : !reduceMotion.matches
-      if (wanted && near) clip.play().catch(() => {})
-      else clip.pause()
+      const active = picked ?? central
+      for (const clip of clips) {
+        const wanted = clip.choice ? clip.choice === 'play' : !reduceMotion.matches
+        if (clip === active && wanted) clip.video.play().catch(() => {})
+        else clip.video.pause()
+      }
+    }
+    const measure = () => {
+      const middle = innerHeight / 2
+      let best: Clip | null = null
+      let bestDistance = Infinity
+      for (const clip of onScreen) {
+        const box = clip.video.getBoundingClientRect()
+        const distance = Math.abs(box.top + box.height / 2 - middle)
+        if (distance < bestDistance) {
+          best = clip
+          bestDistance = distance
+        }
+      }
+      if (best !== central) {
+        central = best
+        picked = null
+      }
+      update()
     }
 
-    clip.addEventListener('play', reflect)
-    clip.addEventListener('pause', reflect)
-    button.addEventListener('click', () => {
-      choice = clip.paused ? 'play' : 'pause'
-      update()
-    })
+    let ticking = false
+    const onScroll = () => {
+      if (onScreen.size === 0 || ticking) return
+      ticking = true
+      requestAnimationFrame(() => {
+        ticking = false
+        measure()
+      })
+    }
+    addEventListener('scroll', onScroll, { passive: true })
+    addEventListener('resize', onScroll, { passive: true })
     reduceMotion.addEventListener('change', update)
-    new IntersectionObserver(
-      ([entry]) => {
-        near = entry.isIntersecting
-        update()
-      },
-      { rootMargin: '25% 0px' }
-    ).observe(clip)
 
-    button.hidden = false
-    reflect()
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const clip = clips.find((c) => c.video === entry.target)
+        if (!clip) continue
+        if (entry.isIntersecting) onScreen.add(clip)
+        else onScreen.delete(clip)
+      }
+      measure()
+    })
+
+    for (const clip of clips) {
+      clip.video.addEventListener('play', () => reflect(clip))
+      clip.video.addEventListener('pause', () => reflect(clip))
+      clip.button.addEventListener('click', () => {
+        if (clip.video.paused) {
+          clip.choice = 'play'
+          picked = clip
+        } else {
+          clip.choice = 'pause'
+        }
+        update()
+      })
+      observer.observe(clip.video)
+      clip.button.hidden = false
+      reflect(clip)
+    }
   }
 </script>
