@@ -9,7 +9,7 @@ notes for the screenshot half are in `docs/1.0-site-release.md` §5.
 | `serve.mjs` | Serves the fake podcast feeds |
 | `shoot.mjs <key>\|--all` | Launches Oscine in a throwaway profile and captures the 2× PNG masters into `src/assets/screenshots/` |
 | `crops.mjs` | Cuts the page crops from the masters |
-| `record.mjs <flow>\|--all` | Records scripted flows as smooth 60 fps video into `src/assets/video/` |
+| `record.mjs <flow…>\|--all` | Records scripted flows as smooth 60 fps video into `src/assets/video/` |
 | `hero.mjs` | Joins recorded flows into the home page's looping hero (`src/assets/video/hero.*`), with crossfades between clips and at the loop point. Re-run it after re-recording any of its flows |
 
 `shoot.mjs` and `record.mjs` share `lib/oscine.mjs`: the launch, the CDP
@@ -23,6 +23,7 @@ visualizer off, and the capture lead playing.
 node tools/capture/make-library.mjs        # once
 node tools/capture/record.mjs --list       # flows and options
 node tools/capture/record.mjs stage-visualizer
+node tools/capture/record.mjs pillar-control pillar-elegance pillar-personalization --width 1280   # the home pillar clips
 node tools/capture/record.mjs --all
 node tools/capture/record.mjs --all --reencode --width 2560   # new encodes, no re-record
 ```
