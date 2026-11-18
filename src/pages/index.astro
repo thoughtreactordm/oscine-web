@@ -107,50 +107,12 @@ const heroPoster = await getImage({ src: libraryHero, width: 1920, format: 'webp
 </BaseLayout>
 
 <script>
-  // Hold the pinned headline while the screenshot rises behind it, then slide it
-  // up to follow the shot off the top. Native sticky keeps the headline planted
-  // at the crown for free; the moment the shot's trailing edge dissolves past
-  // the header line we mirror the shot's continued rise onto the headline as an
-  // upward transform, so it leaves with the shot instead of sitting frozen for a
-  // viewport after everything else has gone. Transform-only — no reflow, no jump
-  // — and the trigger is read from the shot itself, never a guessed distance.
+  // The headline scrolls away and the shot pins under the header; the layout is
+  // all CSS sticky (global.css, "Hero"). The script only runs the video.
   const hero = document.querySelector('.hero')
-  const copy = hero?.querySelector('.hero-copy') as HTMLElement | null
   const shot = hero?.querySelector('.hero-shot-track') as HTMLElement | null
-  const header = document.querySelector('header')
-
-  // With reduced motion the stylesheet unpins the headline and the hero scrolls
-  // as an ordinary page, so the follow-the-shot lift is switched off too. The
-  // query is watched so flipping the OS setting mid-visit takes effect at once.
+  const cover = hero?.querySelector('.hero-cover') as HTMLElement | null
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
-
-  if (hero && copy && shot) {
-    let ticking = false
-
-    const sync = () => {
-      ticking = false
-      if (reduceMotion.matches) {
-        copy.style.transform = ''
-        return
-      }
-      // The line the shot fades into: the bottom of the sticky header.
-      const line = header ? header.getBoundingClientRect().bottom : 64
-      const lift = Math.max(0, line - shot.getBoundingClientRect().bottom)
-      copy.style.transform = lift ? `translateY(${-lift}px)` : ''
-    }
-
-    const onScroll = () => {
-      if (!ticking && !reduceMotion.matches) {
-        ticking = true
-        requestAnimationFrame(sync)
-      }
-    }
-
-    addEventListener('scroll', onScroll, { passive: true })
-    addEventListener('resize', onScroll, { passive: true })
-    reduceMotion.addEventListener('change', sync)
-    sync()
-  }
 
   // The hero video plays while it's on screen, unless the visitor prefers
   // reduced motion or has paused it themselves. The toggle works either way, so
@@ -181,10 +143,39 @@ const heroPoster = await getImage({ src: libraryHero, width: 1920, format: 'webp
       update()
     })
     reduceMotion.addEventListener('change', update)
+    // On screen means in the viewport and not yet buried under the pillars,
+    // which scroll over the pinned shot and stay over it until it leaves.
+    let inViewport = true
+    let covered = false
+    const refresh = () => {
+      const next = inViewport && !covered
+      if (next !== onScreen) {
+        onScreen = next
+        update()
+      }
+    }
     new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting
-      update()
+      inViewport = entry.isIntersecting
+      refresh()
     }).observe(video)
+
+    if (shot && cover) {
+      let ticking = false
+      const measure = () => {
+        ticking = false
+        covered = cover.getBoundingClientRect().top <= shot.getBoundingClientRect().top
+        refresh()
+      }
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true
+          requestAnimationFrame(measure)
+        }
+      }
+      addEventListener('scroll', onScroll, { passive: true })
+      addEventListener('resize', onScroll, { passive: true })
+      measure()
+    }
 
     toggle.hidden = false
     reflect()

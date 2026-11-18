@@ -140,47 +140,36 @@ body {
 
 /* --- Hero -----------------------------------------------------------------
  *
- * A flex column at least a viewport tall. The headline is pinned to the crown,
- * so the app screenshot — in normal flow beneath it — rises up behind it and
- * dissolves into the light at the top as the page scrolls. The download CTA is
- * pinned to the floor and, being the last thing in flow right after the shot,
- * unpins and scrolls away the instant the shot's trailing edge clears it. That
- * release is native sticky behavior keyed to the shot's own geometry — no
- * scroll math, no fixed travel to guess at, no observer. A short shot (tall or
- * portrait windows) simply clears the CTA almost at once, so there is no dead
- * air; a tall shot (wide windows) holds the CTA longer as it rises.
+ * The headline and byline sit in normal flow, so the first stretch of scrolling
+ * carries them up and out under the header. The app window rises with them
+ * until it meets the header, then pins there (native sticky). Everything after
+ * it in .hero, the download CTA's fade and then the pillars section, is stacked
+ * above it and scrolls up over it, so the shot is covered rather than carried
+ * off. .hero ends with the pillars, so the shot only unpins once they hide it.
  */
+
+:root {
+  /* The breathing room between the header and the pinned shot. */
+  --hero-pin-gap: clamp(0.75rem, 2.5vh, 1.5rem);
+}
 
 .hero {
   position: relative;
-  display: flex;
-  min-height: calc(100dvh - var(--ui-header-height));
-  flex-direction: column;
-  padding-inline: 1rem;
 }
 
-/* Headline + shot. This is the copy's sticky containing block, so the copy
- * unpins at THIS box's bottom (the shot's trailing edge) rather than at the end
- * of the hero — the copy then scrolls up and away with the shot's tail instead
- * of staying pinned for the CTA to climb up under. Its auto bottom margin is
- * what seats the CTA on the hero floor when the shot is short. */
-.hero-stage {
-  margin-bottom: auto;
-}
-
-/* Headline + byline, pinned to the crown. Its ::before is the light the shot
- * fades into: a wash of the page colour riding with the pinned copy, sitting
- * above the shot (the whole copy is its own stacking context over it) but
- * behind the text. */
+/* Headline + byline. Below the shot in the stack, so the washes behind the
+ * words never fall across the video as the copy scrolls away. */
 .hero-copy {
-  position: sticky;
-  top: calc(var(--ui-header-height) + clamp(1.5rem, 5vh, 3rem));
-  z-index: 30;
+  position: relative;
+  z-index: 0;
   margin: clamp(2rem, 6vh, 4rem) auto 0;
   max-width: 56rem;
+  padding-inline: 1rem;
   text-align: center;
 }
 
+/* A wash of the page colour across the crown, so the top glow reads as light
+ * behind the headline rather than a band under the header. */
 .hero-copy::before {
   content: "";
   position: absolute;
@@ -200,11 +189,8 @@ body {
   );
 }
 
-/* A soft, blurred neutral-gray plate that rides directly behind the words —
- * feathered to nothing at its edges so it never resolves into a box. Where the
- * top-fade above only washes the crown, this hugs the copy itself, so the shot
- * rising behind the headline and byline is more thoroughly obscured and the
- * type keeps its contrast. */
+/* A soft, blurred neutral plate right behind the words, feathered to nothing
+ * at its edges so it never resolves into a box. */
 .hero-copy::after {
   content: "";
   position: absolute;
@@ -221,25 +207,35 @@ body {
   filter: blur(26px);
 }
 
-/* Reduced motion: no pinned headline with the shot sliding up behind it. The
- * copy stays in normal flow and the hero scrolls like the rest of the page. */
+/* The app window and its bloom. It must stay a direct child of .hero: that box
+ * is its sticky range. It is capped so the whole window fits under the header
+ * while pinned (1920 × 1230 is the video's frame). */
+.hero-shot-track {
+  position: sticky;
+  top: calc(var(--ui-header-height) + var(--hero-pin-gap));
+  z-index: 10;
+  margin: clamp(1.5rem, 5vh, 3rem) auto 0;
+  width: calc(100% - 2rem);
+  max-width: min(
+    64rem,
+    calc((100dvh - var(--ui-header-height) - 2 * var(--hero-pin-gap)) * 1920 / 1230)
+  );
+}
+
+/* Reduced motion: no pinning. The shot scrolls with the page like everything
+ * else, and the sections after it simply follow it. */
 @media (prefers-reduced-motion: reduce) {
-  .hero-copy {
+  .hero-shot-track {
     position: relative;
     top: auto;
   }
 }
 
-/* The whole app window and its bloom, in normal flow so its height drives the
- * scroll. Its bottom is the stage's bottom, which is where the pinned copy
- * releases. The stage's auto bottom margin (not this element's) seats the CTA
- * on the floor. */
-.hero-shot-track {
+/* The section that finishes covering the pinned shot. Opaque, and above it. */
+.hero-cover {
   position: relative;
-  z-index: 10;
-  margin: clamp(1.5rem, 5vh, 3rem) auto 0;
-  width: 100%;
-  max-width: 64rem;
+  z-index: 20;
+  background-color: var(--ui-bg);
 }
 
 .hero-bloom {
@@ -262,11 +258,9 @@ body {
   pointer-events: none;
 }
 
-/* The download CTA, pinned to the floor. It is the last element in flow after
- * the shot, so native sticky unpins it the moment the shot's trailing edge
- * clears it — and it then scrolls up in tandem with the shot. Its fade keeps
- * the type legible wherever the shot drifts behind it, and lands on the page
- * color so the seam into the next section stays clean. */
+/* The download CTA, pinned to the floor so it's on screen at first load. Once
+ * its own place in the page comes up it unpins and rises over the pinned shot,
+ * its tall fade first, then solid page colour that hands off to the pillars. */
 .hero-cta {
   position: sticky;
   bottom: 0;
@@ -275,6 +269,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 1rem;
+  padding-inline: 1rem;
   /* A tall, faded lead-in above the buttons, keeping the type legible as the
    * shot passes behind the CTA on its way up. */
   padding-top: clamp(7rem, 16vh, 10rem);
