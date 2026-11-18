@@ -108,6 +108,8 @@ export class Recorder {
   #sink
   #index = 0
   #installed = false
+  /** While recording, the window ignores real (OS) input; see #input. */
+  #sealed = false
 
   /**
    * @param cdp     CdpSession
@@ -153,6 +155,7 @@ export class Recorder {
       15_000
     )
     this.#installed = true
+    await this.#seal()
     if (prepare) await prepare(this)
     await this.#frame()
     return result
@@ -161,7 +164,43 @@ export class Recorder {
   async stop() {
     if (!this.#installed) return null
     this.#installed = false
+    if (this.#sealed) {
+      this.#sealed = false
+      await this.#cdp.send('Input.setIgnoreInputEvents', { ignore: false }).catch(() => {})
+    }
     return this.#cdp.evaluate(`return window.__captureClock.uninstall()`, 15_000)
+  }
+
+  /**
+   * Park the pointer outside the page and stop the window taking real input.
+   * The recording runs in a real window, so the operator's own mouse crossing
+   * it would otherwise flip hover state between frames (Zen's transport fades
+   * in and out with the pointer, for one). Moving in and then out guarantees
+   * the app sees the pointer leave, whatever it saw before.
+   * `Input.setIgnoreInputEvents` drops CDP input too, so #input lifts it for
+   * the length of each of the recorder's own dispatches.
+   */
+  async #seal() {
+    const { width, height } = await this.#cdp.evaluate(
+      `return { width: innerWidth, height: innerHeight }`
+    )
+    for (const [x, y] of [[width / 2, height / 2], [-20, -20]]) {
+      await this.#input('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y, pointerType: 'mouse' })
+    }
+    this.pointer = null
+    await this.#cdp.send('Input.setIgnoreInputEvents', { ignore: true })
+    this.#sealed = true
+  }
+
+  /** Send a CDP Input command, letting it through the seal. */
+  async #input(method, params) {
+    if (!this.#sealed) return this.#cdp.send(method, params)
+    await this.#cdp.send('Input.setIgnoreInputEvents', { ignore: false })
+    try {
+      return await this.#cdp.send(method, params)
+    } finally {
+      await this.#cdp.send('Input.setIgnoreInputEvents', { ignore: true })
+    }
   }
 
   async #frame() {
@@ -236,7 +275,7 @@ export class Recorder {
   }
 
   async #mouse(type, x, y, extra = {}) {
-    await this.#cdp.send('Input.dispatchMouseEvent', {
+    await this.#input('Input.dispatchMouseEvent', {
       type,
       x,
       y,
@@ -300,8 +339,8 @@ export class Recorder {
     }
     const text = modifiers & (MODIFIERS.ctrl | MODIFIERS.meta | MODIFIERS.alt) ? undefined : info.text
     const base = { key: name, code: info.code, windowsVirtualKeyCode: info.keyCode, nativeVirtualKeyCode: info.keyCode, modifiers }
-    await this.#cdp.send('Input.dispatchKeyEvent', { type: text ? 'keyDown' : 'rawKeyDown', ...base, ...(text ? { text, unmodifiedText: text } : {}) })
-    await this.#cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', ...base })
+    await this.#input('Input.dispatchKeyEvent', { type: text ? 'keyDown' : 'rawKeyDown', ...base, ...(text ? { text, unmodifiedText: text } : {}) })
+    await this.#input('Input.dispatchKeyEvent', { type: 'keyUp', ...base })
     if (after > 0) await this.hold(after)
   }
 
@@ -327,7 +366,7 @@ export class Recorder {
     }
     const wobble = [1, 0.8, 1.25, 0.9, 1.1, 0.75, 1.3, 1, 0.85, 1.15]
     for (const [i, char] of [...text].entries()) {
-      await this.#cdp.send('Input.insertText', { text: char })
+      await this.#input('Input.insertText', { text: char })
       await this.hold(wobble[i % wobble.length] / cps)
     }
   }
