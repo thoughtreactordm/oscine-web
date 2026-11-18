@@ -509,6 +509,9 @@ export async function setBaseState(cdp) {
     const capture = window.__oscineCapture;
     await capture.closeOverlays();
     await capture.setTheme('oscine', 'dark');
+    // The pillar-personalization flow edits tokens and turns on Reactive color.
+    await capture.unwrap(window.oscine.settings.set({ key: 'theme.overrides', value: {} }));
+    await capture.unwrap(window.oscine.settings.set({ key: 'theme.reactive', value: false }));
     // The EQ shot turns the equalizer on; every other shot is taken with it off.
     await capture.unwrap(window.oscine.settings.set({ key: 'audio.eq.enabled', value: false }));
     // Likewise the stage visualizer, which record.mjs flows switch on and the

@@ -311,7 +311,16 @@ export class Recorder {
    * unless `focus: false`; `clear: true` empties it first.
    */
   async type(target, text, { cps = 11, focus = true, clear = false } = {}) {
-    if (focus && target) await this.click(target)
+    if (focus && target) {
+      await this.click(target)
+      // A trusted click doesn't always land focus (fields inside dialogs), so
+      // make sure of it; keys and text go to whatever has focus.
+      await this.#cdp.evaluate(`
+        const node = window.__oscineRecord.find(${JSON.stringify(target)});
+        if (document.activeElement !== node) node.focus();
+        return true;
+      `)
+    }
     if (clear) {
       await this.key('a', { ctrl: true })
       await this.key('Backspace')
@@ -395,15 +404,21 @@ export class Recorder {
   async play({ title, album, artist, at = 0 } = {}, { after = 0 } = {}) {
     await this.eval(
       `
-      const page = await capture.unwrap(window.oscine.library.listTracks({
-        sort: 'album', direction: 'asc', offset: 0, limit: 5000
-      }));
+      // The library API pages at 1000 tracks a request.
+      const tracks = [];
+      for (let offset = 0; ; offset += 1000) {
+        const page = await capture.unwrap(window.oscine.library.listTracks({
+          sort: 'album', direction: 'asc', offset, limit: 1000
+        }));
+        tracks.push(...page.tracks);
+        if (page.tracks.length < 1000 || tracks.length >= page.total) break;
+      }
       const want = ${JSON.stringify({ title, album, artist })};
       const match = (t) => (!want.title || t.title === want.title) && (!want.album || t.album === want.album) && (!want.artist || t.artist === want.artist);
-      const index = page.tracks.findIndex(match);
+      const index = tracks.findIndex(match);
       if (index < 0) throw new Error('No track matches ' + JSON.stringify(want));
-      const lead = page.tracks[index];
-      const rest = page.tracks.filter((t, i) => i !== index && t.albumId === lead.albumId);
+      const lead = tracks[index];
+      const rest = tracks.filter((t, i) => i !== index && t.albumId === lead.albumId);
       const playback = capture.store('playback');
       await playback.playTracks({ tracks: [lead, ...rest], index: 0 });
       if (${at} > 0) playback.seek(${at});

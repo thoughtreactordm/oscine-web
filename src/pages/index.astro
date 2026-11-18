@@ -2,6 +2,7 @@
 import FaqAccordion from '../components/FaqAccordion.vue'
 import HeroByline from '../components/HeroByline.vue'
 import HomeLanding from '../components/HomeLanding.vue'
+import PillarClip from '../components/PillarClip.astro'
 import { getImage } from 'astro:assets'
 import Screenshot from '../components/Screenshot.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
@@ -13,9 +14,16 @@ import libraryHero from '../assets/screenshots/library-hero.png'
 import heroWebm from '../assets/video/hero.webm'
 import heroMp4 from '../assets/video/hero.mp4'
 import tunedeckTrack from '../assets/screenshots/tunedeck-track.png'
-import pillarColumns from '../assets/screenshots/crops/pillar-columns.png'
-import pillarStage from '../assets/screenshots/crops/pillar-stage.png'
-import pillarThemePicker from '../assets/screenshots/crops/pillar-theme-picker.png'
+// The pillar clips, built by tools/capture/record.mjs (pillar-* flows) at 1280 px.
+import controlWebm from '../assets/video/pillar-control.webm'
+import controlMp4 from '../assets/video/pillar-control.mp4'
+import controlPoster from '../assets/video/pillar-control.poster.jpg'
+import eleganceWebm from '../assets/video/pillar-elegance.webm'
+import eleganceMp4 from '../assets/video/pillar-elegance.mp4'
+import elegancePoster from '../assets/video/pillar-elegance.poster.jpg'
+import personalizationWebm from '../assets/video/pillar-personalization.webm'
+import personalizationMp4 from '../assets/video/pillar-personalization.mp4'
+import personalizationPoster from '../assets/video/pillar-personalization.poster.jpg'
 import exploreDiscover from '../assets/screenshots/crops/explore-discover.png'
 import exploreStats from '../assets/screenshots/crops/explore-stats.png'
 
@@ -64,23 +72,26 @@ const heroPoster = await getImage({ src: libraryHero, width: 1920, format: 'webp
       <source src={heroWebm} type='video/webm; codecs="av01.0.12M.08"' />
       <source src={heroMp4} type="video/mp4" />
     </video>
-    <Screenshot
-      slot="pillar-columns"
-      src={pillarColumns}
-      alt={shotAlt('pillar-columns')}
-      sizes="(min-width: 1024px) 22rem, 100vw"
+    <PillarClip
+      slot="pillar-control"
+      webm={controlWebm}
+      mp4={controlMp4}
+      poster={controlPoster}
+      label='Oscine searching the library for "premium", opening the tag editor on a song to change its genre, then the write-back review listing that change before anything is written to the file.'
     />
-    <Screenshot
-      slot="pillar-stage"
-      src={pillarStage}
-      alt={shotAlt('pillar-stage')}
-      sizes="(min-width: 1024px) 22rem, 100vw"
+    <PillarClip
+      slot="pillar-elegance"
+      webm={eleganceWebm}
+      mp4={eleganceMp4}
+      poster={elegancePoster}
+      label="The Now Playing Stage with synced lyrics, where the album cover grows into the Halo visualizer, then Zen mode hides the rest of the app."
     />
-    <Screenshot
-      slot="pillar-theme-picker"
-      src={pillarThemePicker}
-      alt={shotAlt('pillar-theme-picker')}
-      sizes="(min-width: 1024px) 22rem, 100vw"
+    <PillarClip
+      slot="pillar-personalization"
+      webm={personalizationWebm}
+      mp4={personalizationMp4}
+      poster={personalizationPoster}
+      label="The theme editor recoloring Oscine's accent from amber to pink and back, then Reactive color turned on so the accent follows the cover of each album that plays."
     />
     <Screenshot
       slot="tunedeck-track"
@@ -180,5 +191,44 @@ const heroPoster = await getImage({ src: libraryHero, width: 1920, format: 'webp
     toggle.hidden = false
     reflect()
     update()
+  }
+
+  // The pillar clips: each one starts loading and playing as it nears the
+  // viewport and pauses when it leaves. With reduced motion they keep their
+  // poster until the visitor presses play, and a pause sticks.
+  for (const clip of document.querySelectorAll<HTMLVideoElement>('.pillar-video')) {
+    const button = clip.parentElement?.querySelector<HTMLButtonElement>('[data-clip-toggle]')
+    if (!button) continue
+    let choice: 'play' | 'pause' | null = null
+    let near = false
+
+    const reflect = () => {
+      const playing = !clip.paused
+      button.dataset.playing = String(playing)
+      button.setAttribute('aria-label', playing ? 'Pause video' : 'Play video')
+    }
+    const update = () => {
+      const wanted = choice ? choice === 'play' : !reduceMotion.matches
+      if (wanted && near) clip.play().catch(() => {})
+      else clip.pause()
+    }
+
+    clip.addEventListener('play', reflect)
+    clip.addEventListener('pause', reflect)
+    button.addEventListener('click', () => {
+      choice = clip.paused ? 'play' : 'pause'
+      update()
+    })
+    reduceMotion.addEventListener('change', update)
+    new IntersectionObserver(
+      ([entry]) => {
+        near = entry.isIntersecting
+        update()
+      },
+      { rootMargin: '25% 0px' }
+    ).observe(clip)
+
+    button.hidden = false
+    reflect()
   }
 </script>

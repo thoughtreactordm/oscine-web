@@ -2,7 +2,7 @@
 /**
  * record.mjs — record scripted flows from Oscine as smooth, reproducible video.
  *
- *   node tools/capture/record.mjs <flow>|--all [--keep-open]
+ *   node tools/capture/record.mjs <flow...>|--all [--keep-open]
  *   node tools/capture/record.mjs --list
  *   node tools/capture/record.mjs <flow>|--all --reencode
  *
@@ -74,7 +74,7 @@ const { values, positionals } = parseArgs({
 
 function usage() {
   return [
-    'Usage: node tools/capture/record.mjs <flow>|--all [--keep-open]',
+    'Usage: node tools/capture/record.mjs <flow...>|--all [--keep-open]',
     '       node tools/capture/record.mjs --list',
     '',
     'Flows:',
@@ -99,13 +99,13 @@ if (values.help || values.list) {
   process.exit(0)
 }
 
-const requested = values.all ? null : positionals[0]
-if ((values.all && positionals.length > 0) || (!values.all && positionals.length !== 1)) {
+if ((values.all && positionals.length > 0) || (!values.all && positionals.length === 0)) {
   console.error(usage())
   process.exit(1)
 }
-if (requested !== null && !FLOW_KEYS.includes(requested)) {
-  console.error(`Unknown flow: ${requested}\n\n${usage()}`)
+const unknown = positionals.filter((key) => !FLOW_KEYS.includes(key))
+if (unknown.length > 0) {
+  console.error(`Unknown flow: ${unknown.join(', ')}\n\n${usage()}`)
   process.exit(1)
 }
 
@@ -122,7 +122,7 @@ for (const [name, value, max] of [['--port', port, 65535], ['--fps', fps, 240], 
 const paths = capturePaths({ appDir: values['app-dir'], captureRoot: values['capture-root'] })
 const outputDir = resolve(values.out ?? join(repoRoot, 'src', 'assets', 'video'))
 const masterDir = join(paths.captureRoot, 'video')
-const keys = values.all ? FLOW_KEYS : [requested]
+const keys = values.all ? FLOW_KEYS : positionals
 const format = values.jpeg ? 'jpeg' : 'png'
 
 const masterFile = (key) => join(masterDir, `${key}.mkv`)

@@ -47,33 +47,72 @@ const heroLinks: ButtonProps[] = [
   },
 ];
 
+/**
+ * The pillars: full-width rows that alternate sides, each with a looping clip
+ * (slotted in by the page) and proof points that link into Features. Writing
+ * ReplayGain to files is held by the oscine-site-1-2 gating table, so the
+ * Control row stops at measuring.
+ */
 const pillars = [
   {
     title: "Control",
-    slot: "pillar-columns",
+    slot: "pillar-control",
     bloom: "pillarColumns",
-    alt: SHOT_ALTS["pillar-columns"],
-    fit: "[&_img]:object-left",
-    description:
-      "Oscine builds a data layer around the music you own. Giving you full control to <strong>browse, search,</strong> and <strong>modify</strong> your library without sacrificing efficiency or visual appeal.",
+    lead: "Oscine builds a data layer around the music you own, which gives you full control to browse, search, and edit your library without giving up speed or good looks.",
+    points: [
+      {
+        text: "Pick the columns you want, sort by any of them, and search the whole library as you type.",
+        to: "/features/library#library",
+      },
+      {
+        text: "Edit nearly any tag and review the change before it touches your files.",
+        to: "/features/tools#tag-editing",
+      },
+      {
+        text: "Measure ReplayGain on your own computer to keep the volume even across your library.",
+        to: "/features/tools#replaygain",
+      },
+    ],
   },
   {
     title: "Elegance",
-    slot: "pillar-stage",
+    slot: "pillar-elegance",
     bloom: "pillarStage",
-    alt: SHOT_ALTS["pillar-stage"],
-    fit: "[&_img]:object-center",
-    description:
-      "<strong>You can have form and function</strong>. Modern streamers spend quality time refining their interfaces - why should a local player be any different?",
+    lead: "You can have form and function. Streaming apps put a lot of care into how they look, and a player for your own music deserves the same.",
+    points: [
+      {
+        text: "Thirteen visualizers to fill the Stage, colored from the cover art when Reactive color is on.",
+        to: "/features/listening#visualizers",
+      },
+      {
+        text: "Synced lyrics follow along line by line.",
+        to: "/features/listening#lyrics",
+      },
+      {
+        text: "Zen mode hides the rest of the app and leaves you with the music.",
+        to: "/features/listening#stage",
+      },
+    ],
   },
   {
     title: "Personalization",
-    slot: "pillar-theme-picker",
+    slot: "pillar-personalization",
     bloom: "pillarThemePicker",
-    alt: SHOT_ALTS["pillar-theme-picker"],
-    fit: "[&_img]:object-top",
-    description:
-      "Themes and style customization make Oscine <strong>yours</strong>. Tune the look and feel of your player with a robust set of configurations and accessibility friendly colorization¹.",
+    lead: "Themes and style customization make Oscine yours. Tune the look and feel of your player with a robust set of options and accessibility friendly colorization¹.",
+    points: [
+      {
+        text: "Start from a theme, then change any color in the theme editor while it checks contrast for you.",
+        to: "/features/make-it-yours#themes",
+      },
+      {
+        text: "Tune each visualizer on its own, and save EQ presets that switch in for an album, artist, or playlist.",
+        to: "/features/listening#equalizer",
+      },
+      {
+        text: "On Linux, Oscine can take its colors from your Noctalia desktop.",
+        to: "/features/make-it-yours#noctalia",
+      },
+    ],
   },
 ] as const;
 
@@ -196,39 +235,77 @@ const exploreShots = [
       </div>
     </div>
 
-    <UPageSection class="hero-cover section-rule" :ui="{ ...sectionUi, body: 'mt-0' }">
+    <UPageSection id="pillars" class="hero-cover section-rule" :ui="{ ...sectionUi, body: 'mt-0' }">
       <template #body>
         <h2 class="text-3xl mb-12 text-center wordmark text-primary">
           If music is what drives you. Oscine lets you take the wheel.
         </h2>
 
-        <UPageGrid>
-          <UPageCard
-            v-for="pillar in pillars"
+        <div class="space-y-16 lg:space-y-28">
+          <article
+            v-for="(pillar, index) in pillars"
+            :id="pillar.title.toLowerCase()"
             :key="pillar.title"
-            :title="pillar.title"
-            variant="subtle"
-            class="transition-all duration-300 hover:ring-primary/25 hover:-translate-y-4 hover:scale-[1.05]"
-            :ui="{ title: 'text-center text-2xl pb-2'}"
+            class="scroll-mt-24 grid items-center gap-8 lg:grid-cols-12 lg:gap-14"
           >
-            <template #description> <span v-html="pillar.description"></span> </template>
-            <ShotFrame
-              :bloom="blooms[pillar.bloom]"
-              :alt="pillar.alt"
-              aspect
-              class="[&_picture]:block [&_picture]:size-full [&_img]:size-full [&_img]:object-cover"
-              :class="pillar.fit"
-            >
-              <slot :name="pillar.slot" />
-            </ShotFrame>
-          </UPageCard>
-        </UPageGrid>
+            <div class="lg:col-span-5" :class="index % 2 ? 'lg:order-2' : ''">
+              <h3 class="display text-3xl font-semibold tracking-tight text-highlighted sm:text-4xl">
+                {{ pillar.title }}
+              </h3>
+              <p class="mt-4 text-lg text-muted text-pretty">{{ pillar.lead }}</p>
+              <ul class="mt-7 space-y-1 border-l border-primary/25">
+                <li v-for="point in pillar.points" :key="point.to">
+                  <ULink
+                    :to="point.to"
+                    class="group/point -ml-px flex items-start gap-3 border-l-2 border-transparent py-2 pr-2 pl-4 text-default transition-colors hover:border-primary hover:text-highlighted"
+                  >
+                    <span class="text-pretty">{{ point.text }}</span>
+                    <UIcon
+                      name="i-tabler-arrow-right"
+                      class="mt-1 size-4 shrink-0 text-primary opacity-60 transition group-hover/point:translate-x-0.5 group-hover/point:opacity-100"
+                    />
+                  </ULink>
+                </li>
+              </ul>
+              <p
+                v-if="pillar.title === 'Personalization'"
+                class="mt-6 text-xs italic text-dimmed"
+              >
+                ¹ Oscine checks color pairings against the WCAG 2.1 AA contrast standard to help keep
+                text readable for everyone. It can't guarantee that every combination is readable.
+              </p>
+            </div>
 
-        <p class="text-dimmed text-xs italic mt-6 mx-auto text-center w-140">
-          ¹: Oscine monitors color combinations against the WCAG 2.1 AA standards of web accessibility
-          to help ensure readability for all persons. Our tool cannot guarantee 100% readability for
-          all color combinations.
-        </p>
+            <div class="lg:col-span-7" :class="index % 2 ? 'lg:order-1' : ''">
+              <ShotFrame
+                :bloom="blooms[pillar.bloom]"
+                :zoom="false"
+                aspect
+                class="pillar-clip [&_video]:block [&_video]:size-full [&_video]:object-cover"
+              >
+                <slot :name="pillar.slot" />
+                <!-- Pause/play for the looping clip (WCAG 2.2.2). The page
+                     script unhides it; without JS the poster just sits still. -->
+                <button
+                  type="button"
+                  data-clip-toggle
+                  hidden
+                  aria-label="Play video"
+                  class="group/toggle absolute right-3 bottom-3 z-20 flex size-9 items-center justify-center rounded-full bg-default/70 text-highlighted ring-1 ring-default backdrop-blur transition hover:bg-default/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  <UIcon
+                    name="i-tabler-player-pause-filled"
+                    class="hidden size-4 group-data-[playing=true]/toggle:block"
+                  />
+                  <UIcon
+                    name="i-tabler-player-play-filled"
+                    class="block size-4 group-data-[playing=true]/toggle:hidden"
+                  />
+                </button>
+              </ShotFrame>
+            </div>
+          </article>
+        </div>
       </template>
     </UPageSection>
   </div>
