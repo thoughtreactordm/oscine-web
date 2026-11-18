@@ -121,64 +121,61 @@ const exploreShots = [
 </script>
 
 <template>
-  <section class="hero relative isolate">
+  <!-- The hero and the pillars share one box, because that box is the pinned
+       shot's sticky range: the headline scrolls away, the shot pins under the
+       header, and the CTA's fade and then the pillars scroll up over it. -->
+  <div class="hero relative isolate">
     <div class="amber-glow amber-glow--top" aria-hidden="true" />
 
-    <!-- Headline + shot share a stage: the copy is sticky WITHIN this stage, so
-         it pins only while the shot is rising behind it and then unpins and
-         scrolls away with the shot's tail — instead of staying pinned to the
-         end of the hero and letting the trailing CTA climb right up under it. -->
-    <div class="hero-stage">
-      <!-- Headline + byline, pinned to the crown; the shot rises up behind them
-           and dissolves into the light the copy's ::before lays over it. -->
-      <div class="hero-copy">
-        <UButton
-          to="/changelog"
-          :label="releaseNote"
-          trailing-icon="i-tabler-arrow-right"
-          color="primary"
-          variant="subtle"
-          size="sm"
-          class="mb-5 rounded-full px-3.5"
-        />
-        <h1
-          class="display text-balance text-4xl font-semibold tracking-tight text-highlighted sm:text-5xl lg:text-6xl"
-        >
-          A Future Forward Music Player
-        </h1>
-        <p class="mt-4 text-xl text-muted sm:text-2xl">Oscine is <slot name="hero-byline" /> </p>
-      </div>
+    <!-- Headline + byline, in normal flow, so they scroll away first. The shot
+         below must stay a direct child of .hero for its sticky range. -->
+    <div class="hero-copy">
+      <UButton
+        to="/changelog"
+        :label="releaseNote"
+        trailing-icon="i-tabler-arrow-right"
+        color="primary"
+        variant="subtle"
+        size="sm"
+        class="mb-5 rounded-full px-3.5"
+      />
+      <h1
+        class="display text-balance text-4xl font-semibold tracking-tight text-highlighted sm:text-5xl lg:text-6xl"
+      >
+        A Future Forward Music Player
+      </h1>
+      <p class="mt-4 text-xl text-muted sm:text-2xl">Oscine is <slot name="hero-byline" /> </p>
+    </div>
 
-      <!-- The whole app window, in normal flow. It scrolls up behind the copy as
-           the page scrolls, and its bottom edge marks where the copy unpins. -->
-      <div class="hero-shot-track">
-        <div
-          class="hero-bloom"
-          :style="{ backgroundImage: `url('${blooms.hero}')` }"
-          aria-hidden="true"
-        />
-        <div
-          class="hero-shot relative z-10 [&_img]:w-full [&_img]:rounded-xl [&_img]:ring-1 [&_img]:ring-default [&_video]:block [&_video]:h-auto [&_video]:w-full [&_video]:rounded-xl [&_video]:ring-1 [&_video]:ring-default"
+    <!-- The whole app window. It rises with the page until it reaches the
+         header, then pins there while everything after it scrolls over it. -->
+    <div class="hero-shot-track">
+      <div
+        class="hero-bloom"
+        :style="{ backgroundImage: `url('${blooms.hero}')` }"
+        aria-hidden="true"
+      />
+      <div
+        class="hero-shot relative z-10 [&_img]:w-full [&_img]:rounded-xl [&_img]:ring-1 [&_img]:ring-default [&_video]:block [&_video]:h-auto [&_video]:w-full [&_video]:rounded-xl [&_video]:ring-1 [&_video]:ring-default"
+      >
+        <slot name="hero" />
+        <!-- Pause/play for the looping hero video (WCAG 2.2.2). The page
+             script unhides it; without JS the poster just sits still. -->
+        <button
+          type="button"
+          data-hero-toggle
+          hidden
+          aria-label="Pause video"
+          class="group absolute right-3 bottom-3 z-20 flex size-9 items-center justify-center rounded-full bg-default/70 text-highlighted ring-1 ring-default backdrop-blur transition hover:bg-default/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          <slot name="hero" />
-          <!-- Pause/play for the looping hero video (WCAG 2.2.2). The page
-               script unhides it; without JS the poster just sits still. -->
-          <button
-            type="button"
-            data-hero-toggle
-            hidden
-            aria-label="Pause video"
-            class="group absolute right-3 bottom-3 z-20 flex size-9 items-center justify-center rounded-full bg-default/70 text-highlighted ring-1 ring-default backdrop-blur transition hover:bg-default/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            <UIcon name="i-tabler-player-pause-filled" class="hidden size-4 group-data-[playing=true]:block" />
-            <UIcon name="i-tabler-player-play-filled" class="block size-4 group-data-[playing=true]:hidden" />
-          </button>
-        </div>
+          <UIcon name="i-tabler-player-pause-filled" class="hidden size-4 group-data-[playing=true]:block" />
+          <UIcon name="i-tabler-player-play-filled" class="block size-4 group-data-[playing=true]:hidden" />
+        </button>
       </div>
     </div>
 
-    <!-- Download CTA pinned to the floor; unpins the instant the shot clears
-         it, then scrolls away in tandem. -->
+    <!-- Download CTA pinned to the floor until its place in the page comes up,
+         then it rises over the pinned shot, fade first. -->
     <div class="hero-cta">
       <p
         class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-sm font-semibold text-highlighted sm:text-base"
@@ -198,43 +195,43 @@ const exploreShots = [
         <UButton v-for="link in heroLinks" :key="link.label" v-bind="link" size="lg" />
       </div>
     </div>
-  </section>
 
-  <UPageSection class="section-rule" :ui="{ ...sectionUi, body: 'mt-0' }">
-    <template #body>
-      <h2 class="text-3xl mb-12 text-center wordmark text-primary">
-        If music is what drives you. Oscine lets you take the wheel.
-      </h2>
+    <UPageSection class="hero-cover section-rule" :ui="{ ...sectionUi, body: 'mt-0' }">
+      <template #body>
+        <h2 class="text-3xl mb-12 text-center wordmark text-primary">
+          If music is what drives you. Oscine lets you take the wheel.
+        </h2>
 
-      <UPageGrid>
-        <UPageCard
-          v-for="pillar in pillars"
-          :key="pillar.title"
-          :title="pillar.title"
-          variant="subtle"
-          class="transition-all duration-300 hover:ring-primary/25 hover:-translate-y-4 hover:scale-[1.05]"
-          :ui="{ title: 'text-center text-2xl pb-2'}"
-        >
-          <template #description> <span v-html="pillar.description"></span> </template>
-          <ShotFrame
-            :bloom="blooms[pillar.bloom]"
-            :alt="pillar.alt"
-            aspect
-            class="[&_picture]:block [&_picture]:size-full [&_img]:size-full [&_img]:object-cover"
-            :class="pillar.fit"
+        <UPageGrid>
+          <UPageCard
+            v-for="pillar in pillars"
+            :key="pillar.title"
+            :title="pillar.title"
+            variant="subtle"
+            class="transition-all duration-300 hover:ring-primary/25 hover:-translate-y-4 hover:scale-[1.05]"
+            :ui="{ title: 'text-center text-2xl pb-2'}"
           >
-            <slot :name="pillar.slot" />
-          </ShotFrame>
-        </UPageCard>
-      </UPageGrid>
+            <template #description> <span v-html="pillar.description"></span> </template>
+            <ShotFrame
+              :bloom="blooms[pillar.bloom]"
+              :alt="pillar.alt"
+              aspect
+              class="[&_picture]:block [&_picture]:size-full [&_img]:size-full [&_img]:object-cover"
+              :class="pillar.fit"
+            >
+              <slot :name="pillar.slot" />
+            </ShotFrame>
+          </UPageCard>
+        </UPageGrid>
 
-      <p class="text-dimmed text-xs italic mt-6 mx-auto text-center w-140">
-        ¹: Oscine monitors color combinations against the WCAG 2.1 AA standards of web accessibility
-        to help ensure readability for all persons. Our tool cannot guarantee 100% readability for
-        all color combinations.
-      </p>
-    </template>
-  </UPageSection>
+        <p class="text-dimmed text-xs italic mt-6 mx-auto text-center w-140">
+          ¹: Oscine monitors color combinations against the WCAG 2.1 AA standards of web accessibility
+          to help ensure readability for all persons. Our tool cannot guarantee 100% readability for
+          all color combinations.
+        </p>
+      </template>
+    </UPageSection>
+  </div>
 
   <UPageSection
     id="tools"
