@@ -57,26 +57,26 @@ export class UnmatchedReleaseAssetsError extends Error {
 }
 
 const FALLBACK: Release = {
-  version: '1.0.3',
-  tag: 'v1.0.3',
-  htmlUrl: `${GITHUB_URL}/releases/tag/v1.0.3`,
+  version: '1.1.4',
+  tag: 'v1.1.4',
+  htmlUrl: `${GITHUB_URL}/releases/tag/v1.1.4`,
   windows: {
-    name: 'Oscine.Setup.1.0.3.exe',
-    url: `${GITHUB_URL}/releases/download/v1.0.3/Oscine.Setup.1.0.3.exe`,
+    name: 'Oscine-Setup-1.1.4.exe',
+    url: `${GITHUB_URL}/releases/download/v1.1.4/Oscine-Setup-1.1.4.exe`,
     size: null,
     sha256: null
   },
   linux: {
     kind: 'packages',
     appImage: {
-      name: 'Oscine-1.0.3.AppImage',
-      url: `${GITHUB_URL}/releases/download/v1.0.3/Oscine-1.0.3.AppImage`,
+      name: 'Oscine-1.1.4.AppImage',
+      url: `${GITHUB_URL}/releases/download/v1.1.4/Oscine-1.1.4.AppImage`,
       size: null,
       sha256: null
     },
     deb: {
-      name: 'oscine_1.0.3_amd64.deb',
-      url: `${GITHUB_URL}/releases/download/v1.0.3/oscine_1.0.3_amd64.deb`,
+      name: 'oscine_1.1.4_amd64.deb',
+      url: `${GITHUB_URL}/releases/download/v1.1.4/oscine_1.1.4_amd64.deb`,
       size: null,
       sha256: null
     }
@@ -196,6 +196,16 @@ export function formatBytes(bytes: number): string {
 
 export function debPackageName(version: string): string {
   return `oscine_${version}_amd64.deb`
+}
+
+/**
+ * The release line a version belongs to: "1.2.3" and "1.2.0-rc.1" are both
+ * "1.2". The home page announces the line, so a patch release doesn't change
+ * the wording.
+ */
+export function releaseLine(version: string): string {
+  const match = /^v?(\d+)\.(\d+)/.exec(version)
+  return match ? `${match[1]}.${match[2]}` : version
 }
 
 function failOrFallback(assets: GithubAsset[]): Release {

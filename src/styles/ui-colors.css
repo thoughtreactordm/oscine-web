@@ -4,7 +4,7 @@
  * @nuxt/ui generates this block at runtime (runtime/plugins/colors.js) and
  * injects it through useHead. Astro's Vue renderer has no head manager, so
  * without this file the tokens only exist after the header island hydrates
- * and the page paints unstyled first (see docs/1.0-site-release.md, 6.1).
+ * and the page paints unstyled first (see docs/site-spec.md, Stack and hosting).
  * Regenerate if `ui.colors` in astro.config.ts changes: it is the text of the
  * <style id="nuxt-ui-colors"> element on any rendered page.
  */

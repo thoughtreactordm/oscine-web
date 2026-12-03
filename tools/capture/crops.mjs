@@ -16,8 +16,7 @@
  *   --force         rewrite even when the bytes match
  *
  * Crop table is { key, source, x, y, w, h }. Optional `width`/`height` resize
- * after the extract (OG). `themes-trio` is the same extract from three
- * masters, scaled and stitched side by side.
+ * after the extract (OG).
  *
  * Pages consume these through astro:assets (AVIF/WebP at 1280 and 1920).
  */
@@ -38,8 +37,6 @@ const repoRoot = resolve(here, '..', '..')
  *
  * Modals: UModal max-w-4xl (theme tokens) and max-w-3xl (track info),
  * centered, padded 8px so the rounded frame is inside the crop.
- * Column chooser: the popover is not in any master (never re-capture);
- * this is the Songs toolbar + column headers, including the columns-3 button.
  */
 const CROPS = Object.freeze([
   {
@@ -72,13 +69,24 @@ const CROPS = Object.freeze([
     usedBy: 'Home Yours pillar — token editor (theme picker lives in settings behind this)'
   },
   {
-    key: 'column-chooser',
-    source: 'library-hero',
+    key: 'explore-discover',
+    source: 'curate-discover',
+    // The Discover heading and the first shelf, clear of the playlist rail.
     x: 656,
     y: 144,
-    w: 1888,
-    h: 112,
-    usedBy: 'Features Library — column chooser control + headers'
+    w: 1600,
+    h: 1000,
+    usedBy: 'Home Explore — Discover shelves beside the Tunedeck'
+  },
+  {
+    key: 'explore-stats',
+    source: 'stats',
+    // Range picker, headline tiles, the chart, and the top of the ranked lists.
+    x: 0,
+    y: 144,
+    w: 1600,
+    h: 1000,
+    usedBy: 'Home Explore — Stats beside the Tunedeck'
   },
   {
     key: 'track-info',
@@ -88,6 +96,27 @@ const CROPS = Object.freeze([
     w: 1552,
     h: 1254,
     usedBy: 'Features Playback — track info modal'
+  },
+  {
+    key: 'tools-menu-detail',
+    source: 'tools-menu',
+    // The split button, its menu and the preset submenu, with the title bar above.
+    x: 1120,
+    y: 0,
+    w: 1440,
+    h: 540,
+    usedBy: 'Learn Quick access — the Tools menu'
+  },
+  {
+    key: 'agent-access-detail',
+    source: 'settings-agent-access',
+    // The server block: status, token, connect tabs, agents and changes. Stops
+    // above the Port row, which reads 47319 when the operator's Oscine holds 47318.
+    x: 640,
+    y: 144,
+    w: 1920,
+    h: 836,
+    usedBy: 'Learn Agent access, Features Agent access — the local server'
   },
   {
     key: 'og',
@@ -101,19 +130,6 @@ const CROPS = Object.freeze([
     usedBy: 'Open Graph — library-hero at 1200×630, not the mark'
   }
 ])
-
-const TRIO = Object.freeze({
-  key: 'themes-trio',
-  sources: ['theme-oscine-dark', 'theme-oscine-light', 'theme-nocturne'],
-  x: 0,
-  y: 0,
-  w: 2560,
-  h: 1640,
-  panelWidth: 960,
-  gap: 20,
-  background: '#111111',
-  usedBy: 'Features Themes — Oscine dark / light / Nocturne side by side'
-})
 
 const { values } = parseArgs({
   options: {
@@ -182,44 +198,9 @@ async function extractCrop(entry) {
   return pipeline.png().toBuffer()
 }
 
-async function extractTrio() {
-  const panelHeight = Math.round((TRIO.h * TRIO.panelWidth) / TRIO.w)
-  const panels = await Promise.all(
-    TRIO.sources.map(async (source) => {
-      const input = await masterPath(source)
-      return sharp(input)
-        .extract({ left: TRIO.x, top: TRIO.y, width: TRIO.w, height: TRIO.h })
-        .resize(TRIO.panelWidth, panelHeight)
-        .png()
-        .toBuffer()
-    })
-  )
-  const width = TRIO.panelWidth * panels.length + TRIO.gap * (panels.length - 1)
-  return sharp({
-    create: {
-      width,
-      height: panelHeight,
-      channels: 3,
-      background: TRIO.background
-    }
-  })
-    .composite(
-      panels.map((input, index) => ({
-        input,
-        left: index * (TRIO.panelWidth + TRIO.gap),
-        top: 0
-      }))
-    )
-    .png()
-    .toBuffer()
-}
-
 async function main() {
   await mkdir(outDir, { recursive: true })
-  const jobs = [
-    ...CROPS.map((entry) => ({ key: entry.key, run: () => extractCrop(entry) })),
-    { key: TRIO.key, run: extractTrio }
-  ]
+  const jobs = CROPS.map((entry) => ({ key: entry.key, run: () => extractCrop(entry) }))
   let wrote = 0
   let unchanged = 0
   for (const job of jobs) {

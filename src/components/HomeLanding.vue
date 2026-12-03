@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { ButtonProps } from "@nuxt/ui";
-import type { Release } from "../data/release";
+import { releaseLine, type Release } from "../data/release";
 import { SHOT_ALTS } from "../data/learn-shots";
 import DownloadButtons from "./DownloadButtons.vue";
 import ShotFrame from "./ShotFrame.vue";
 
-defineProps<{
+const props = defineProps<{
   release: Release;
   /** Inlined 32px WebP washes, keyed to the shots passed in as slots. */
   blooms: {
@@ -14,11 +14,13 @@ defineProps<{
     pillarStage: string;
     pillarThemePicker: string;
     tunedeckTrack: string;
-    newEqualizer: string;
-    newCdrip: string;
-    newLyrics: string;
+    exploreDiscover: string;
+    exploreStats: string;
   };
 }>();
+
+/** The page's only version reference, read from the live release so it can't go stale. */
+const releaseNote = `Oscine ${releaseLine(props.release.version)} is out`;
 
 const alignStart = {
   title: "text-left",
@@ -38,116 +40,199 @@ const heroLinks: ButtonProps[] = [
   },
   {
     label: "See features",
-    to: "/features",
+    to: "/features/library",
     color: "neutral",
     variant: "subtle",
     trailingIcon: "i-tabler-arrow-right",
   },
 ];
 
+/**
+ * The pillars: full-width rows that alternate sides, each with a looping clip
+ * (slotted in by the page) and proof points that link into Features. Writing
+ * ReplayGain to files is held by the oscine-site-1-2 gating table, so the
+ * Control row stops at measuring.
+ */
 const pillars = [
   {
     title: "Control",
-    slot: "pillar-columns",
+    slot: "pillar-control",
     bloom: "pillarColumns",
-    alt: SHOT_ALTS["pillar-columns"],
-    fit: "[&_img]:object-left",
-    description:
-      "Oscine builds a data layer around the music you own. Giving you full control to <strong>browse, search,</strong> and <strong>modify</strong> your library without sacrificing efficiency or visual appeal.",
+    lead: "Oscine builds a data layer around the music you own, which gives you full control to browse, search, and edit your library without giving up speed or good looks.",
+    points: [
+      {
+        title: "Columns and search",
+        icon: "i-tabler-columns",
+        description: "Pick the columns you want, sort by any of them, and search the whole library as you type.",
+        to: "/features/library#library",
+      },
+      {
+        title: "Tag editing",
+        icon: "i-tabler-tags",
+        description: "Edit nearly any tag and review the change before it touches your files.",
+        to: "/features/tools#tag-editing",
+      },
+      {
+        title: "ReplayGain",
+        icon: "i-tabler-volume",
+        description: "Measure ReplayGain on your own computer to keep the volume even across your library.",
+        to: "/features/tools#replaygain",
+      },
+    ],
   },
   {
     title: "Elegance",
-    slot: "pillar-stage",
+    slot: "pillar-elegance",
     bloom: "pillarStage",
-    alt: SHOT_ALTS["pillar-stage"],
-    fit: "[&_img]:object-center",
-    description:
-      "<strong>You can have form and function</strong>. Modern streamers spend quality time refining their interfaces - why should a local player be any different?",
+    lead: "You can have form and function. Streaming apps put a lot of care into how they look, and a player for your own music deserves the same.",
+    points: [
+      {
+        title: "Visualizers",
+        icon: "i-tabler-wave-sine",
+        description: "Thirteen visualizers to fill the Stage, colored from the cover art when Reactive color is on.",
+        to: "/features/listening#visualizers",
+      },
+      {
+        title: "Synced lyrics",
+        icon: "i-tabler-microphone-2",
+        description: "Lyrics follow along line by line as the song plays.",
+        to: "/features/listening#lyrics",
+      },
+      {
+        title: "Zen mode",
+        icon: "i-tabler-maximize",
+        description: "Hide the rest of the app and leave just the music on screen.",
+        to: "/features/listening#stage",
+      },
+    ],
   },
   {
     title: "Personalization",
-    slot: "pillar-theme-picker",
+    slot: "pillar-personalization",
     bloom: "pillarThemePicker",
-    alt: SHOT_ALTS["pillar-theme-picker"],
-    fit: "[&_img]:object-top",
-    description:
-      "Themes and style customization make Oscine <strong>yours</strong>. Tune the look and feel of your player with a robust set of configurations and accessibility friendly colorization¹.",
+    lead: "Themes and style customization make Oscine yours. Tune the look and feel of your player with a robust set of options and accessibility friendly colorization¹.",
+    points: [
+      {
+        title: "Theme editor",
+        icon: "i-tabler-palette",
+        description: "Start from a theme, then change any color in the theme editor while it checks contrast for you.",
+        to: "/features/make-it-yours#themes",
+      },
+      {
+        title: "Visualizer and EQ tuning",
+        icon: "i-tabler-adjustments-horizontal",
+        description: "Tune each visualizer on its own, and save EQ presets that switch in for an album, artist, or playlist.",
+        to: "/features/listening#equalizer",
+      },
+      {
+        title: "Noctalia sync",
+        icon: "i-simple-icons-linux",
+        description: "On Linux, Oscine can take its colors from your Noctalia desktop.",
+        to: "/features/make-it-yours#noctalia",
+      },
+    ],
   },
 ] as const;
 
-/** The 1.1 headliners. Each card links to its section on the Features page. */
-const newInRelease = [
+/**
+ * The tools strip. Each card links to its section on the Features page.
+ * ReplayGain stops at measuring and review: writing gains to files is held
+ * until the app's Windows run passes (see the oscine-site-1-2 gating table).
+ */
+const tools = [
   {
     title: "Equalizer",
-    slot: "new-equalizer",
-    bloom: "newEqualizer",
-    alt: SHOT_ALTS["tools-equalizer"],
-    to: "/features#equalizer",
-    fit: "[&_img]:object-right-top",
+    icon: "i-tabler-adjustments-horizontal",
+    to: "/features/listening#equalizer",
     description:
-      "Shape your sound with a twelve-band parametric EQ, save presets for your favorite albums and artists, or load a profile made for your headphones.",
+      "A parametric EQ with up to twelve bands and 736 bundled headphone profiles. Presets can switch in on their own for an album or artist.",
   },
   {
-    title: "CD Ripping",
-    slot: "new-cdrip",
-    bloom: "newCdrip",
-    alt: SHOT_ALTS["tools-cdrip"],
-    to: "/features#cd-ripping",
-    fit: "[&_img]:object-right-top",
+    title: "CD ripping",
+    icon: "i-tabler-disc",
+    to: "/features/tools#cd-ripping",
     description:
-      "Rip your CDs straight to FLAC with MusicBrainz matching, cover art, and file names laid out just the way you like them.",
+      "Rip a CD straight to FLAC. Oscine finds the release on MusicBrainz and names each file with a template you set.",
   },
   {
-    title: "Lyrics",
-    slot: "new-lyrics",
-    bloom: "newLyrics",
-    alt: SHOT_ALTS.stage,
-    to: "/features#lyrics",
-    fit: "[&_img]:object-center",
+    title: "Tag editing",
+    icon: "i-tabler-tags",
+    to: "/features/tools#tag-editing",
     description:
-      "Follow along with synced lyrics on the Stage, read from your .lrc files and tags or found on LRCLIB.",
+      "Edit nearly every field a file can carry. Your changes wait for review, and Oscine backs up each file before writing to it.",
   },
+  {
+    title: "ReplayGain",
+    icon: "i-tabler-volume",
+    to: "/features/tools#replaygain",
+    description:
+      "Measure loudness on your own computer to keep your library at an even volume. You review the values before anything is written to your files.",
+  },
+] as const;
+
+/** Smaller crops under the Tunedeck shot in the explore section. */
+const exploreShots = [
+  { label: "Discover", slot: "explore-discover", bloom: "exploreDiscover", alt: SHOT_ALTS["explore-discover"] },
+  { label: "Stats", slot: "explore-stats", bloom: "exploreStats", alt: SHOT_ALTS["explore-stats"] },
 ] as const;
 </script>
 
 <template>
-  <section class="hero relative isolate">
+  <!-- The hero and the pillars share one box, because that box is the pinned
+       shot's sticky range: the headline scrolls away, the shot pins under the
+       header, and the CTA's fade and then the pillars scroll up over it. -->
+  <div class="hero relative isolate">
     <div class="amber-glow amber-glow--top" aria-hidden="true" />
 
-    <!-- Headline + shot share a stage: the copy is sticky WITHIN this stage, so
-         it pins only while the shot is rising behind it and then unpins and
-         scrolls away with the shot's tail — instead of staying pinned to the
-         end of the hero and letting the trailing CTA climb right up under it. -->
-    <div class="hero-stage">
-      <!-- Headline + byline, pinned to the crown; the shot rises up behind them
-           and dissolves into the light the copy's ::before lays over it. -->
-      <div class="hero-copy">
-        <h1
-          class="display text-balance text-4xl font-semibold tracking-tight text-highlighted sm:text-5xl lg:text-6xl"
-        >
-          A Future Forward Music Player
-        </h1>
-        <p class="mt-4 text-xl text-muted sm:text-2xl">Oscine is <slot name="hero-byline" /> </p>
-      </div>
+    <!-- Headline + byline, in normal flow, so they scroll away first. The shot
+         below must stay a direct child of .hero for its sticky range. -->
+    <div class="hero-copy">
+      <UButton
+        to="/changelog"
+        :label="releaseNote"
+        trailing-icon="i-tabler-arrow-right"
+        color="primary"
+        variant="subtle"
+        size="sm"
+        class="mb-5 rounded-full px-3.5"
+      />
+      <h1
+        class="display text-balance text-4xl font-semibold tracking-tight text-highlighted sm:text-5xl lg:text-6xl"
+      >
+        A Future Forward Music Player
+      </h1>
+      <p class="mt-4 text-xl text-muted sm:text-2xl">Oscine is <slot name="hero-byline" /> </p>
+    </div>
 
-      <!-- The whole app window, in normal flow. It scrolls up behind the copy as
-           the page scrolls, and its bottom edge marks where the copy unpins. -->
-      <div class="hero-shot-track">
-        <div
-          class="hero-bloom"
-          :style="{ backgroundImage: `url('${blooms.hero}')` }"
-          aria-hidden="true"
-        />
-        <div
-          class="hero-shot relative z-10 [&_img]:w-full [&_img]:rounded-xl [&_img]:ring-1 [&_img]:ring-default"
+    <!-- The whole app window. It rises with the page until it reaches the
+         header, then pins there while everything after it scrolls over it. -->
+    <div class="hero-shot-track">
+      <div
+        class="hero-bloom"
+        :style="{ backgroundImage: `url('${blooms.hero}')` }"
+        aria-hidden="true"
+      />
+      <div
+        class="hero-shot relative z-10 [&_img]:w-full [&_img]:rounded-xl [&_img]:ring-1 [&_img]:ring-default [&_video]:block [&_video]:h-auto [&_video]:w-full [&_video]:rounded-xl [&_video]:ring-1 [&_video]:ring-default"
+      >
+        <slot name="hero" />
+        <!-- Pause/play for the looping hero video (WCAG 2.2.2). The page
+             script unhides it; without JS the poster just sits still. -->
+        <button
+          type="button"
+          data-hero-toggle
+          hidden
+          aria-label="Pause video"
+          class="group absolute right-3 bottom-3 z-20 flex size-9 items-center justify-center rounded-full bg-default/70 text-highlighted ring-1 ring-default backdrop-blur transition hover:bg-default/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          <slot name="hero" />
-        </div>
+          <UIcon name="i-tabler-player-pause-filled" class="hidden size-4 group-data-[playing=true]:block" />
+          <UIcon name="i-tabler-player-play-filled" class="block size-4 group-data-[playing=true]:hidden" />
+        </button>
       </div>
     </div>
 
-    <!-- Download CTA pinned to the floor; unpins the instant the shot clears
-         it, then scrolls away in tandem. -->
+    <!-- Download CTA pinned to the floor until its place in the page comes up,
+         then it rises over the pinned shot, fade first. -->
     <div class="hero-cta">
       <p
         class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-sm font-semibold text-highlighted sm:text-base"
@@ -167,95 +252,104 @@ const newInRelease = [
         <UButton v-for="link in heroLinks" :key="link.label" v-bind="link" size="lg" />
       </div>
     </div>
-  </section>
 
-  <UPageSection class="section-rule" :ui="{ ...sectionUi, body: 'mt-0' }">
-    <template #body>
-      <h2 class="text-3xl mb-12 text-center wordmark text-primary">
-        If music is what drives you. Oscine lets you take the wheel.
-      </h2>
+    <UPageSection id="pillars" class="hero-cover section-rule" :ui="{ ...sectionUi, body: 'mt-0' }">
+      <template #body>
+        <h2 class="text-3xl mb-12 text-center wordmark text-primary">
+          If music is what drives you. Oscine lets you take the wheel.
+        </h2>
 
-      <UPageGrid>
-        <UPageCard
-          v-for="pillar in pillars"
-          :key="pillar.title"
-          :title="pillar.title"
-          variant="subtle"
-          class="transition-all duration-300 hover:ring-primary/25 hover:-translate-y-4 hover:scale-[1.05]"
-          :ui="{ title: 'text-center text-2xl pb-2'}"
-        >
-          <template #description> <span v-html="pillar.description"></span> </template>
-          <ShotFrame
-            :bloom="blooms[pillar.bloom]"
-            :alt="pillar.alt"
-            aspect
-            class="[&_picture]:block [&_picture]:size-full [&_img]:size-full [&_img]:object-cover"
-            :class="pillar.fit"
+        <div class="space-y-16 lg:space-y-28">
+          <article
+            v-for="(pillar, index) in pillars"
+            :id="pillar.title.toLowerCase()"
+            :key="pillar.title"
+            class="scroll-mt-24 grid items-center gap-8 lg:grid-cols-12 lg:gap-14"
           >
-            <slot :name="pillar.slot" />
-          </ShotFrame>
-        </UPageCard>
-      </UPageGrid>
+            <div class="lg:col-span-5" :class="index % 2 ? 'lg:order-2' : ''">
+              <h3 class="display text-3xl font-semibold tracking-tight text-highlighted sm:text-4xl">
+                {{ pillar.title }}
+              </h3>
+              <p class="mt-4 text-lg text-muted text-pretty">{{ pillar.lead }}</p>
+              <div class="mt-8 space-y-6">
+                <UPageFeature
+                  v-for="point in pillar.points"
+                  :key="point.to"
+                  :title="point.title"
+                  :description="point.description"
+                  :icon="point.icon"
+                  :to="point.to"
+                />
+              </div>
+              <p
+                v-if="pillar.title === 'Personalization'"
+                class="mt-6 text-xs italic text-dimmed"
+              >
+                ¹ Oscine checks color pairings against the WCAG 2.1 AA contrast standard to help keep
+                text readable for everyone. It can't guarantee that every combination is readable.
+              </p>
+            </div>
 
-      <p class="text-dimmed text-xs italic mt-6 mx-auto text-center w-140">
-        ¹: Oscine monitors color combinations against the WCAG 2.1 AA standards of web accessibility
-        to help ensure readability for all persons. Our tool cannot guarantee 100% readability for
-        all color combinations.
-      </p>
-    </template>
-  </UPageSection>
+            <div class="lg:col-span-7" :class="index % 2 ? 'lg:order-1' : ''">
+              <ShotFrame
+                :bloom="blooms[pillar.bloom]"
+                :zoom="false"
+                aspect
+                class="pillar-clip [&_video]:block [&_video]:size-full [&_video]:object-cover"
+              >
+                <slot :name="pillar.slot" />
+                <!-- Pause/play for the looping clip (WCAG 2.2.2). The page
+                     script unhides it; without JS the poster just sits still. -->
+                <button
+                  type="button"
+                  data-clip-toggle
+                  hidden
+                  aria-label="Play video"
+                  class="group/toggle absolute right-3 bottom-3 z-20 flex size-9 items-center justify-center rounded-full bg-default/70 text-highlighted ring-1 ring-default backdrop-blur transition hover:bg-default/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  <UIcon
+                    name="i-tabler-player-pause-filled"
+                    class="hidden size-4 group-data-[playing=true]/toggle:block"
+                  />
+                  <UIcon
+                    name="i-tabler-player-play-filled"
+                    class="block size-4 group-data-[playing=true]/toggle:hidden"
+                  />
+                </button>
+              </ShotFrame>
+            </div>
+          </article>
+        </div>
+      </template>
+    </UPageSection>
+  </div>
 
   <UPageSection
-    id="new-in-1-1"
-    headline="Oscine 1.1"
-    title="New in 1.1"
+    id="tools"
+    title="Tools for your collection"
+    description="The jobs that usually send you off to a separate program are built into Oscine."
     class="section-rule"
     :ui="{ ...sectionUi, body: 'mt-10' }"
   >
-    <template #description>
-      <p>
-        This release is all about tools. Oscine 1.1 brings a full parametric equalizer and CD
-        ripping into the app, puts synced lyrics on the Stage, and hooks into Discord so your
-        friends can see what you're listening to.
-      </p>
-    </template>
-
     <template #body>
-      <UPageGrid>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <UPageCard
-          v-for="feature in newInRelease"
-          :key="feature.title"
-          :title="feature.title"
-          :to="feature.to"
+          v-for="tool in tools"
+          :key="tool.title"
+          :title="tool.title"
+          :description="tool.description"
+          :icon="tool.icon"
+          :to="tool.to"
           variant="subtle"
-          class="transition-all duration-300 hover:ring-primary/25 hover:-translate-y-2"
-          :ui="{ title: 'text-xl' }"
-        >
-          <template #description>{{ feature.description }}</template>
-          <!-- The card is the link, so the shot inside it doesn't zoom. -->
-          <ShotFrame
-            :bloom="blooms[feature.bloom]"
-            :alt="feature.alt"
-            :zoom="false"
-            aspect
-            class="[&_picture]:block [&_picture]:size-full [&_img]:size-full [&_img]:object-cover"
-            :class="feature.fit"
-          >
-            <slot :name="feature.slot" />
-          </ShotFrame>
-        </UPageCard>
-      </UPageGrid>
-
-      <p class="mt-8 text-muted">
-        Plus a tag editor that covers just about every field, and plenty of fixes and quality of
-        life changes along the way. The
-        <ULink to="/changelog" class="text-primary underline">changelog</ULink>
-        has the full list.
-      </p>
+          class="transition-all duration-300 hover:ring-primary/25 hover:-translate-y-1"
+          :ui="{ leadingIcon: 'size-7 text-primary', title: 'text-lg' }"
+        />
+      </div>
     </template>
   </UPageSection>
 
   <UPageSection
+    id="explore"
     title="Dive into your tunes"
     orientation="horizontal"
     class="section-rule bg-elevated/40"
@@ -268,11 +362,34 @@ const newInRelease = [
         provides the <em>Tunedeck</em> - a sidekick that provides contextual information to whatever
         you're jamming to.
       </p>
+      <p class="text-dimmed mt-3">
+        <em>Discover</em> turns your own library and listening history into shelves like Sitting
+        unplayed and Forgotten favorites, and any shelf you like can be saved as a playlist.
+      </p>
+      <p class="text-dimmed mt-3">
+        <em>Stats</em> keeps a log of what you've played, with your top artists, albums, and tracks
+        for the range you pick.
+      </p>
     </template>
 
-    <ShotFrame :bloom="blooms.tunedeckTrack" :alt="SHOT_ALTS['tunedeck-track']">
-      <slot name="tunedeck-track" />
-    </ShotFrame>
+    <div class="space-y-5">
+      <ShotFrame :bloom="blooms.tunedeckTrack" :alt="SHOT_ALTS['tunedeck-track']">
+        <slot name="tunedeck-track" />
+      </ShotFrame>
+
+      <div class="grid grid-cols-2 gap-4 sm:gap-5">
+        <figure v-for="shot in exploreShots" :key="shot.slot" class="min-w-0">
+          <ShotFrame
+            :bloom="blooms[shot.bloom]"
+            :alt="shot.alt"
+            class="[&_picture]:block [&_img]:w-full"
+          >
+            <slot :name="shot.slot" />
+          </ShotFrame>
+          <figcaption class="mt-2.5 text-sm font-semibold text-muted">{{ shot.label }}</figcaption>
+        </figure>
+      </div>
+    </div>
   </UPageSection>
 
   <UPageSection title="A Better Harmony" class="section-rule" :ui="{ title: 'text-primary' }">
@@ -326,7 +443,7 @@ const newInRelease = [
           </p>
           <div class="pt-2 flex justify-end">
             <UButton
-              to="/features"
+              to="/features/library"
               color="primary"
               variant="ghost"
               trailing-icon="i-tabler-arrow-right"

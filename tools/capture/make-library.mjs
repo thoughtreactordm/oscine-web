@@ -3,7 +3,7 @@
  * make-library.mjs — generate the fictional, playable capture library.
  *
  * Reads tools/capture/library.json and writes real audio files with real tags
- * to ~/oscine-capture (override with --out). See docs/1.0-site-release.md §5.1.
+ * to ~/oscine-capture (override with --out). See docs/site-spec.md, "The capture library".
  *
  *   node tools/capture/make-library.mjs [--out DIR] [--only "Artist"] [--force]
  *                                      [--jobs N] [--port 8765] [--dry-run]

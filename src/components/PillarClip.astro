@@ -1,0 +1,36 @@
+---
+/**
+ * A home-page pillar clip from tools/capture/record.mjs (pillar-* flows, 1280 px).
+ * `preload="none"` and no `autoplay`: the page script starts it once it nears
+ * the viewport, so nothing downloads before then, and reduced-motion visitors
+ * keep the poster until they press play.
+ */
+import { getImage } from 'astro:assets'
+
+interface Props {
+  webm: string
+  mp4: string
+  /** The clip's first frame, from record.mjs. Served as WebP. */
+  poster: ImageMetadata
+  label: string
+}
+
+const { webm, mp4, poster, label } = Astro.props
+const still = await getImage({ src: poster, width: 1280, format: 'webp', quality: 72 })
+---
+
+<video
+  class="pillar-video"
+  width="1280"
+  height="820"
+  muted
+  loop
+  playsinline
+  preload="none"
+  poster={still.src}
+  aria-label={label}
+>
+  {/* Main profile, level 4.0, 8-bit: what SVT-AV1 signals at 1280 × 820. */}
+  <source src={webm} type='video/webm; codecs="av01.0.08M.08"' />
+  <source src={mp4} type="video/mp4" />
+</video>

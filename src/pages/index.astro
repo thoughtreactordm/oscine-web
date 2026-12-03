@@ -2,19 +2,30 @@
 import FaqAccordion from '../components/FaqAccordion.vue'
 import HeroByline from '../components/HeroByline.vue'
 import HomeLanding from '../components/HomeLanding.vue'
+import PillarClip from '../components/PillarClip.astro'
+import { getImage } from 'astro:assets'
 import Screenshot from '../components/Screenshot.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { getLatestRelease } from '../data/release'
 import { shotAlt } from '../data/learn-shots'
 import { bloom } from '../data/bloom'
 import libraryHero from '../assets/screenshots/library-hero.png'
+// Built by tools/capture/hero.mjs from the record.mjs flows.
+import heroWebm from '../assets/video/hero.webm'
+import heroMp4 from '../assets/video/hero.mp4'
 import tunedeckTrack from '../assets/screenshots/tunedeck-track.png'
-import pillarColumns from '../assets/screenshots/crops/pillar-columns.png'
-import pillarStage from '../assets/screenshots/crops/pillar-stage.png'
-import pillarThemePicker from '../assets/screenshots/crops/pillar-theme-picker.png'
-import toolsEqualizer from '../assets/screenshots/tools-equalizer.png'
-import toolsCdrip from '../assets/screenshots/tools-cdrip.png'
-import stage from '../assets/screenshots/stage.png'
+// The pillar clips, built by tools/capture/record.mjs (pillar-* flows) at 1280 px.
+import controlWebm from '../assets/video/pillar-control.webm'
+import controlMp4 from '../assets/video/pillar-control.mp4'
+import controlPoster from '../assets/video/pillar-control.poster.jpg'
+import eleganceWebm from '../assets/video/pillar-elegance.webm'
+import eleganceMp4 from '../assets/video/pillar-elegance.mp4'
+import elegancePoster from '../assets/video/pillar-elegance.poster.jpg'
+import personalizationWebm from '../assets/video/pillar-personalization.webm'
+import personalizationMp4 from '../assets/video/pillar-personalization.mp4'
+import personalizationPoster from '../assets/video/pillar-personalization.poster.jpg'
+import exploreDiscover from '../assets/screenshots/crops/explore-discover.png'
+import exploreStats from '../assets/screenshots/crops/explore-stats.png'
 
 const release = await getLatestRelease()
 const blooms = {
@@ -23,61 +34,64 @@ const blooms = {
   pillarStage: bloom('crops/pillar-stage'),
   pillarThemePicker: bloom('crops/pillar-theme-picker'),
   tunedeckTrack: bloom('tunedeck-track'),
-  newEqualizer: bloom('tools-equalizer'),
-  newCdrip: bloom('tools-cdrip'),
-  newLyrics: bloom('stage')
+  exploreDiscover: bloom('crops/explore-discover'),
+  exploreStats: bloom('crops/explore-stats')
 }
+
+// The still is the video's poster, so it's also what reduced-motion visitors
+// (and anyone before the first frame decodes) see. It matches the video's
+// opening frame, so playback starting doesn't jump.
+const heroPoster = await getImage({ src: libraryHero, width: 1920, format: 'webp' })
 ---
 
 <BaseLayout
   title="A Future Forward Music Player · Oscine"
-  description="Oscine is a free, customizable music player for Windows and Linux that plays the library you already own. Version 1.1 adds a parametric equalizer, CD ripping, and synced lyrics."
+  description="Oscine is a free, customizable music player for Windows and Linux that plays the library you already own. It has a parametric equalizer, CD ripping, tag editing, and ReplayGain measurement built in."
   zoom
 >
   <HomeLanding release={release} blooms={blooms}>
-    <HeroByline slot="hero-byline" client:load />
-    <Screenshot
+    {/* Islands take their slot from a Fragment: a `slot` prop on the island
+        itself reaches the client but not the server render, and Vue reports
+        the difference as a hydration mismatch. */}
+    <Fragment slot="hero-byline"><HeroByline client:load /></Fragment>
+    {/* Started by the script below, not `autoplay`, so reduced-motion
+        visitors never download it unless they press play. */}
+    <video
       slot="hero"
-      src={libraryHero}
-      alt={shotAlt('library-hero')}
-      loading="eager"
-      fetchpriority="high"
+      class="hero-video"
+      width="1920"
+      height="1230"
+      muted
+      loop
+      playsinline
+      preload="none"
+      poster={heroPoster.src}
+      aria-label="Oscine scrolling a large library and opening an artist to show their albums, then glimpses of the Tunedeck, Discover and Stats, the Stage cover growing into a visualizer with synced lyrics, the app in light and Nocturne themes and the theme editor, and equalizer bands being dragged on the curve."
+    >
+      {/* Main profile, level 5.0, 8-bit: what SVT-AV1 signals here. */}
+      <source src={heroWebm} type='video/webm; codecs="av01.0.12M.08"' />
+      <source src={heroMp4} type="video/mp4" />
+    </video>
+    <PillarClip
+      slot="pillar-control"
+      webm={controlWebm}
+      mp4={controlMp4}
+      poster={controlPoster}
+      label='Oscine searching the library for "premium", opening the tag editor on a song to change its genre, then the write-back review listing that change before anything is written to the file.'
     />
-    <Screenshot
-      slot="pillar-columns"
-      src={pillarColumns}
-      alt={shotAlt('pillar-columns')}
-      sizes="(min-width: 1024px) 22rem, 100vw"
+    <PillarClip
+      slot="pillar-elegance"
+      webm={eleganceWebm}
+      mp4={eleganceMp4}
+      poster={elegancePoster}
+      label="The Now Playing Stage with synced lyrics, where the album cover grows into the Halo visualizer, then Zen mode hides the rest of the app."
     />
-    <Screenshot
-      slot="pillar-stage"
-      src={pillarStage}
-      alt={shotAlt('pillar-stage')}
-      sizes="(min-width: 1024px) 22rem, 100vw"
-    />
-    <Screenshot
-      slot="pillar-theme-picker"
-      src={pillarThemePicker}
-      alt={shotAlt('pillar-theme-picker')}
-      sizes="(min-width: 1024px) 22rem, 100vw"
-    />
-    <Screenshot
-      slot="new-equalizer"
-      src={toolsEqualizer}
-      alt={shotAlt('tools-equalizer')}
-      sizes="(min-width: 1024px) 22rem, 100vw"
-    />
-    <Screenshot
-      slot="new-cdrip"
-      src={toolsCdrip}
-      alt={shotAlt('tools-cdrip')}
-      sizes="(min-width: 1024px) 22rem, 100vw"
-    />
-    <Screenshot
-      slot="new-lyrics"
-      src={stage}
-      alt={shotAlt('stage')}
-      sizes="(min-width: 1024px) 22rem, 100vw"
+    <PillarClip
+      slot="pillar-personalization"
+      webm={personalizationWebm}
+      mp4={personalizationMp4}
+      poster={personalizationPoster}
+      label="The theme editor recoloring Oscine's accent from amber to pink and back, then Reactive color turned on so the accent follows the cover of each album that plays."
     />
     <Screenshot
       slot="tunedeck-track"
@@ -85,43 +99,192 @@ const blooms = {
       alt={shotAlt('tunedeck-track')}
       sizes="(min-width: 1024px) 36rem, 100vw"
     />
-    <FaqAccordion slot="faqs" client:visible />
+    <Screenshot
+      slot="explore-discover"
+      src={exploreDiscover}
+      alt={shotAlt('explore-discover')}
+      widths={[640, 1280]}
+      sizes="(min-width: 1024px) 18rem, 50vw"
+    />
+    <Screenshot
+      slot="explore-stats"
+      src={exploreStats}
+      alt={shotAlt('explore-stats')}
+      widths={[640, 1280]}
+      sizes="(min-width: 1024px) 18rem, 50vw"
+    />
+    <Fragment slot="faqs"><FaqAccordion client:visible /></Fragment>
   </HomeLanding>
 </BaseLayout>
 
 <script>
-  // Hold the pinned headline while the screenshot rises behind it, then slide it
-  // up to follow the shot off the top. Native sticky keeps the headline planted
-  // at the crown for free; the moment the shot's trailing edge dissolves past
-  // the header line we mirror the shot's continued rise onto the headline as an
-  // upward transform, so it leaves with the shot instead of sitting frozen for a
-  // viewport after everything else has gone. Transform-only — no reflow, no jump
-  // — and the trigger is read from the shot itself, never a guessed distance.
+  // The headline scrolls away and the shot pins under the header; the layout is
+  // all CSS sticky (global.css, "Hero"). The script only runs the video.
   const hero = document.querySelector('.hero')
-  const copy = hero?.querySelector('.hero-copy') as HTMLElement | null
   const shot = hero?.querySelector('.hero-shot-track') as HTMLElement | null
-  const header = document.querySelector('header')
+  const cover = hero?.querySelector('.hero-cover') as HTMLElement | null
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
 
-  if (hero && copy && shot) {
-    let ticking = false
+  // The hero video plays while it's on screen, unless the visitor prefers
+  // reduced motion or has paused it themselves. The toggle works either way, so
+  // a reduced-motion visitor can still choose to watch it.
+  const video = hero?.querySelector('.hero-video') as HTMLVideoElement | null
+  const toggle = hero?.querySelector('[data-hero-toggle]') as HTMLButtonElement | null
 
-    const sync = () => {
-      ticking = false
-      // The line the shot fades into: the bottom of the sticky header.
-      const line = header ? header.getBoundingClientRect().bottom : 64
-      const lift = Math.max(0, line - shot.getBoundingClientRect().bottom)
-      copy.style.transform = lift ? `translateY(${-lift}px)` : ''
+  if (video && toggle) {
+    let userChoice: 'play' | 'pause' | null = null
+    let onScreen = true
+
+    const reflect = () => {
+      const playing = !video.paused
+      toggle.dataset.playing = String(playing)
+      toggle.setAttribute('aria-label', playing ? 'Pause video' : 'Play video')
     }
 
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true
-        requestAnimationFrame(sync)
+    const update = () => {
+      const wanted = userChoice ? userChoice === 'play' : !reduceMotion.matches
+      if (wanted && onScreen) video.play().catch(() => {})
+      else video.pause()
+    }
+
+    video.addEventListener('play', reflect)
+    video.addEventListener('pause', reflect)
+    toggle.addEventListener('click', () => {
+      userChoice = video.paused ? 'play' : 'pause'
+      update()
+    })
+    reduceMotion.addEventListener('change', update)
+    // On screen means in the viewport and not yet buried under the pillars,
+    // which scroll over the pinned shot and stay over it until it leaves.
+    let inViewport = true
+    let covered = false
+    const refresh = () => {
+      const next = inViewport && !covered
+      if (next !== onScreen) {
+        onScreen = next
+        update()
       }
     }
+    new IntersectionObserver(([entry]) => {
+      inViewport = entry.isIntersecting
+      refresh()
+    }).observe(video)
 
+    if (shot && cover) {
+      let ticking = false
+      const measure = () => {
+        ticking = false
+        covered = cover.getBoundingClientRect().top <= shot.getBoundingClientRect().top
+        refresh()
+      }
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true
+          requestAnimationFrame(measure)
+        }
+      }
+      addEventListener('scroll', onScroll, { passive: true })
+      addEventListener('resize', onScroll, { passive: true })
+      measure()
+    }
+
+    toggle.hidden = false
+    reflect()
+    update()
+  }
+
+  // The pillar clips: only one plays at a time, the on-screen clip nearest the
+  // middle of the viewport. preload="none" means the others don't download
+  // until their turn. With reduced motion they keep their poster until the
+  // visitor presses play. A pause sticks to its clip. Pressing play on a clip
+  // that isn't the central one plays it instead, until scrolling brings a
+  // different clip to the middle.
+  type Clip = {
+    video: HTMLVideoElement
+    button: HTMLButtonElement
+    choice: 'play' | 'pause' | null
+  }
+  const clips: Clip[] = []
+  for (const video of document.querySelectorAll<HTMLVideoElement>('.pillar-video')) {
+    const button = video.parentElement?.querySelector<HTMLButtonElement>('[data-clip-toggle]')
+    if (button) clips.push({ video, button, choice: null })
+  }
+
+  if (clips.length > 0) {
+    const onScreen = new Set<Clip>()
+    let central: Clip | null = null
+    let picked: Clip | null = null
+
+    const reflect = ({ video, button }: Clip) => {
+      const playing = !video.paused
+      button.dataset.playing = String(playing)
+      button.setAttribute('aria-label', playing ? 'Pause video' : 'Play video')
+    }
+    const update = () => {
+      const active = picked ?? central
+      for (const clip of clips) {
+        const wanted = clip.choice ? clip.choice === 'play' : !reduceMotion.matches
+        if (clip === active && wanted) clip.video.play().catch(() => {})
+        else clip.video.pause()
+      }
+    }
+    const measure = () => {
+      const middle = innerHeight / 2
+      let best: Clip | null = null
+      let bestDistance = Infinity
+      for (const clip of onScreen) {
+        const box = clip.video.getBoundingClientRect()
+        const distance = Math.abs(box.top + box.height / 2 - middle)
+        if (distance < bestDistance) {
+          best = clip
+          bestDistance = distance
+        }
+      }
+      if (best !== central) {
+        central = best
+        picked = null
+      }
+      update()
+    }
+
+    let ticking = false
+    const onScroll = () => {
+      if (onScreen.size === 0 || ticking) return
+      ticking = true
+      requestAnimationFrame(() => {
+        ticking = false
+        measure()
+      })
+    }
     addEventListener('scroll', onScroll, { passive: true })
     addEventListener('resize', onScroll, { passive: true })
-    sync()
+    reduceMotion.addEventListener('change', update)
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const clip = clips.find((c) => c.video === entry.target)
+        if (!clip) continue
+        if (entry.isIntersecting) onScreen.add(clip)
+        else onScreen.delete(clip)
+      }
+      measure()
+    })
+
+    for (const clip of clips) {
+      clip.video.addEventListener('play', () => reflect(clip))
+      clip.video.addEventListener('pause', () => reflect(clip))
+      clip.button.addEventListener('click', () => {
+        if (clip.video.paused) {
+          clip.choice = 'play'
+          picked = clip
+        } else {
+          clip.choice = 'pause'
+        }
+        update()
+      })
+      observer.observe(clip.video)
+      clip.button.hidden = false
+      reflect(clip)
+    }
   }
 </script>
