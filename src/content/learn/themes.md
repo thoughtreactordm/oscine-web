@@ -15,6 +15,8 @@ Everything here lives in Settings → Theme.
 - **Nocturne:** cold verdigris on a blue-shifted gray.
 - **High Contrast:** every text weight pushed apart, for bright rooms and cheap panels.
 
+<!-- shot: theme-high-contrast -->
+
 ## Reactive color
 
 Turn it on and the accent follows the cover of whatever is playing. It only drives the primary accent, and an accent you set yourself in the token editor still wins.
@@ -23,7 +25,7 @@ Turn it on and the accent follows the cover of whatever is playing. It only driv
 
 If your Linux desktop runs Noctalia, Oscine can match it. Set **Color source** to **Noctalia desktop** (the other choice is **Oscine theme**). **Set up Noctalia** installs Oscine's template into Noctalia, so every color scheme change on your desktop reaches Oscine. Noctalia supplies the surfaces, text, and supporting colors. The accent still comes from your theme, or from the cover when **Reactive color** is on.
 
-<!-- shot-pending: theme-noctalia (S-10: Settings → Theme with Color source set to Noctalia desktop; Linux only) -->
+<!-- shot: theme-noctalia -->
 
 ## Token editor
 

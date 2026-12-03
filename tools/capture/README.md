@@ -1,7 +1,7 @@
 # tools/capture
 
 Everything that turns the Oscine app into site media, reproducibly. The design
-notes for the screenshot half are in `docs/1.0-site-release.md` §5.
+notes for the screenshot half are in `docs/site-spec.md` (Screenshots).
 
 | Script | What it does |
 |---|---|

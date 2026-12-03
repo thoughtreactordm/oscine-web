@@ -16,6 +16,7 @@
  */
 
 import { mkdir, writeFile } from 'node:fs/promises'
+import { createServer } from 'node:net'
 import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import {
@@ -35,7 +36,6 @@ const SHOT_KEYS = Object.freeze([
   'tunedeck-artist',
   'tunedeck-track',
   'tunedeck-related',
-  'tunedeck-playing',
   'theme-oscine-dark',
   'theme-oscine-light',
   'theme-nocturne',
@@ -52,11 +52,86 @@ const SHOT_KEYS = Object.freeze([
   'track-info',
   'tag-editor',
   'tools-equalizer',
-  'tools-cdrip'
+  'tools-cdrip',
+  'tools-menu',
+  'keyboard-shortcuts',
+  'theme-high-contrast',
+  'theme-noctalia',
+  'library-year-sort',
+  'stage-visualizer',
+  'stage-visualizer-tune',
+  'settings-agent-access',
+  // These three run in this order: the first two measure the library, the
+  // Track Info row reads "not in file" only until the second one stages it,
+  // and the third stages a mid-run job in the store (setBaseState reads the
+  // real one back).
+  'track-info-rg-source',
+  'tools-writeback-replaygain',
+  'settings-measure-replaygain'
 ])
 
 /** The album the CD rip shot stages as the disc in the drive. */
 const RIP_ALBUM = 'A Catalogue of Absences'
+
+/** Effects for the two visualizer shots: one WebGL2, one 2D (Learn names Bars' sliders). */
+const VISUALIZER_GL = 'murmuration'
+const VISUALIZER_2D = 'bars'
+
+/** Oscine's default agent port. Taken when the operator's own Oscine is running. */
+const AGENT_PORT = 47318
+
+function portFree(port) {
+  return new Promise((resolvePort) => {
+    const server = createServer()
+    server.once('error', () => resolvePort(false))
+    server.listen(port, '127.0.0.1', () => server.close(() => resolvePort(true)))
+  })
+}
+
+async function agentPort() {
+  for (let port = AGENT_PORT; port < AGENT_PORT + 10; port++) {
+    if (await portFree(port)) {
+      if (port !== AGENT_PORT) {
+        console.warn(`Port ${AGENT_PORT} is in use (your own Oscine?); the agent shot shows ${port}.`)
+      }
+      return port
+    }
+  }
+  throw new Error(`No free agent port from ${AGENT_PORT}.`)
+}
+
+/**
+ * Renderer snippet: measure whatever the library has not measured yet and wait
+ * for the job. A no-op on a profile that is already measured.
+ */
+const MEASURE_LIBRARY = `
+  const rg = capture.store('replayGain');
+  await rg.refresh();
+  await rg.measure();
+  const measureDeadline = Date.now() + 240_000;
+  while (rg.job && !rg.job.done && Date.now() < measureDeadline) {
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  if (rg.job && !rg.job.done) throw new Error('ReplayGain measuring did not finish in four minutes.');
+`
+
+/** Renderer snippet: open the settings view on a category, without a reveal highlight. */
+const settingsCategory = (id) => `
+  await capture.route('settings');
+  capture.store('settingsNav').selectCategory(${JSON.stringify(id)});
+  await new Promise((resolve) => setTimeout(resolve, 400));
+  await capture.nextFrames(4);
+`
+
+/** Renderer snippet: click the visible menu item with this exact text. */
+const MENU_ITEM = `
+  const menuItem = (text) => {
+    const node = [...document.querySelectorAll('[role^="menuitem"]')]
+      .find((candidate) => candidate.textContent?.trim() === text);
+    if (!node) throw new Error('No menu item: ' + text);
+    return node;
+  };
+`
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -203,8 +278,7 @@ async function prepareShot(cdp, key, manifest) {
       return
     case 'tunedeck-artist':
     case 'tunedeck-track':
-    case 'tunedeck-related':
-    case 'tunedeck-playing': {
+    case 'tunedeck-related': {
       const tab = key.slice('tunedeck-'.length)
       await cdp.evaluate(`
         const capture = window.__oscineCapture;
@@ -420,6 +494,157 @@ async function prepareShot(cdp, key, manifest) {
         await new Promise((resolve) => setTimeout(resolve, 500));
         await capture.nextFrames(5);
       `, 60_000)
+      return
+    case 'tools-menu':
+      // The title-bar split button with its menu open and the preset submenu out.
+      await cdp.evaluate(`
+        const capture = window.__oscineCapture;
+        ${MENU_ITEM}
+        capture.click('Tools menu');
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        await capture.nextFrames(4);
+        const presets = menuItem('Equalizer preset');
+        presets.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'mouse' }));
+        presets.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        await capture.nextFrames(4);
+      `)
+      return
+    case 'keyboard-shortcuts':
+      await cdp.evaluate(`
+        const capture = window.__oscineCapture;
+        ${MENU_ITEM}
+        capture.click('Help');
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        await capture.nextFrames(4);
+        menuItem('Keyboard shortcuts').click();
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        await capture.nextFrames(4);
+      `)
+      return
+    case 'theme-high-contrast':
+      // "For bright rooms", so its light side.
+      await cdp.evaluate(`await window.__oscineCapture.setTheme('high-contrast', 'light')`)
+      return
+    case 'theme-noctalia':
+      // Linux only. Reads the operator's real Noctalia palette (XDG_STATE_HOME
+      // is not redirected), so its colors are whatever the desktop has today.
+      await cdp.evaluate(`
+        const capture = window.__oscineCapture;
+        await capture.unwrap(window.oscine.settings.set({ key: 'theme.colorSource', value: 'noctalia' }));
+        ${settingsCategory('theme')}
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        await capture.nextFrames(4);
+      `)
+      return
+    case 'library-year-sort':
+      await cdp.evaluate(`
+        const capture = window.__oscineCapture;
+        const columns = capture.store('trackColumns');
+        if (!columns.isVisible('year')) columns.toggleVisible('year');
+        const tracks = capture.store('trackList');
+        if (tracks.sort !== 'year') tracks.setSort('year');
+        if (tracks.direction !== 'asc') tracks.setSort('year');
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        await capture.nextFrames(4);
+      `)
+      return
+    case 'stage-visualizer':
+    case 'stage-visualizer-tune': {
+      const effect = key === 'stage-visualizer' ? VISUALIZER_GL : VISUALIZER_2D
+      await cdp.evaluate(`
+        const capture = window.__oscineCapture;
+        await capture.unwrap(window.oscine.settings.set({ key: 'interface.visualizerQuality', value: 'high' }));
+        await capture.route('now-playing');
+        const viz = capture.store('visualizer');
+        viz.select(${JSON.stringify(effect)});
+        if (!viz.wanted) viz.toggle();
+        // Let it grow out of the cover and get going.
+        await new Promise((resolve) => setTimeout(resolve, 4000));
+        if (${key === 'stage-visualizer-tune'}) {
+          capture.click('Tune this effect');
+          await new Promise((resolve) => setTimeout(resolve, 500));
+        }
+        await capture.nextFrames(4);
+      `, 30_000)
+      return
+    }
+    case 'settings-agent-access': {
+      const port = await agentPort()
+      await cdp.evaluate(`
+        const capture = window.__oscineCapture;
+        await capture.unwrap(window.oscine.settings.set({ key: 'mcp.port', value: ${port} }));
+        await capture.unwrap(window.oscine.settings.set({ key: 'mcp.enabled', value: true }));
+        const agent = capture.store('agentAccess');
+        const deadline = Date.now() + 15_000;
+        while (agent.status?.state !== 'listening' && Date.now() < deadline) {
+          await new Promise((resolve) => setTimeout(resolve, 200));
+        }
+        if (agent.status?.state !== 'listening') {
+          throw new Error('Agent server is not listening: ' + JSON.stringify(agent.status));
+        }
+        ${settingsCategory('integrations')}
+      `, 30_000)
+      return
+    }
+    case 'track-info-rg-source':
+      // Track Info's ReplayGain section on a track Oscine measured itself.
+      await cdp.evaluate(`
+        const capture = window.__oscineCapture;
+        ${MEASURE_LIBRARY}
+        const playing = capture.store('playback').nowPlaying;
+        const page = await capture.unwrap(window.oscine.library.listTracks({
+          sort: 'artist', direction: 'asc', offset: 0, limit: 500
+        }));
+        const measured = (track) => track.rgSource === 'computed' && track.rgStaged !== true;
+        const track = page.tracks.find((t) => t.id === playing?.id && measured(t)) ?? page.tracks.find(measured);
+        if (!track) throw new Error('No measured, unstaged track for the ReplayGain Source row.');
+        capture.store('trackInfo').show(track);
+        await capture.nextFrames(5);
+        const heading = [...document.querySelectorAll('[role="dialog"] *')].find(
+          (node) => node.children.length === 0 && node.textContent?.trim().toLowerCase() === 'replaygain'
+        );
+        if (!heading) throw new Error('Track info has no ReplayGain heading to scroll to.');
+        heading.scrollIntoView({ block: 'start' });
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        await capture.nextFrames(4);
+      `, 300_000)
+      return
+    case 'tools-writeback-replaygain':
+      await cdp.evaluate(`
+        const capture = window.__oscineCapture;
+        ${MEASURE_LIBRARY}
+        await capture.route('tools');
+        capture.store('tools').select('tag-writeback');
+        await capture.nextFrames(4);
+        await capture.store('tagWriteback').stageReplayGain();
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        await capture.nextFrames(4);
+      `, 300_000)
+      return
+    case 'settings-measure-replaygain':
+      // Mid-run, staged in the store the way the CD rip shot stages a disc: a
+      // real run on the synthetic library finishes too fast to catch.
+      await cdp.evaluate(`
+        const capture = window.__oscineCapture;
+        const rg = capture.store('replayGain');
+        await rg.refresh();
+        const total = 230;
+        const completed = 96;
+        rg.summary = { tagged: 143, computed: completed, missing: total - completed, failed: 0 };
+        rg.job = {
+          jobId: (rg.job?.jobId ?? 0) + 1,
+          state: 'running',
+          total,
+          completed,
+          failed: 0,
+          pending: total - completed,
+          currentTitle: 'Engagement',
+          updatedAt: new Date().toISOString(),
+          done: false
+        };
+        ${settingsCategory('audio')}
+      `)
       return
     default:
       throw new Error(`No recipe for ${key}.`)

@@ -23,7 +23,7 @@ Filter by genre or tag, artist, album, or folder from the sidebar. Search finds 
 
 The song list is a table you arrange. The column chooser turns columns on and off: title, artist, album, time, year, format, sample rate, bit depth, size, plays, last played, tags, and more. Click a header to sort by #, title, artist, album, **year**, time, plays, or last played. The year column is hidden until you turn it on, and sorting by it puts a discography in release order. Shift and Ctrl select the way a desktop list should.
 
-<!-- shot-pending: library-year-sort (S-10: song list sorted by the Year column) -->
+<!-- shot: library-year-sort -->
 
 Turn on **Group tracks by album** for a cover-art header over each record while the list is sorted by album. **Album header artwork** sets the size of that art, with three to choose from. Row density is compact, default, or roomy, and compact fits about a third more rows on a screen. Grouping and art size sit in the toolbar, and density is an Interface setting.
 

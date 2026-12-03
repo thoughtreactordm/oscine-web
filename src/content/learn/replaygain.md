@@ -28,7 +28,7 @@ There are four ways to start:
 - **The command palette.** **Measure missing ReplayGain** does the same as the Settings button.
 - **Right-click.** Select some tracks, or right-click an album, and choose **Measure ReplayGain**. This measures every track you picked, including ones that already have values, and replaces what Oscine had stored for them. It's the one to use when a file's own ReplayGain looks wrong.
 
-<!-- shot-pending: settings-measure-replaygain (S-10: Settings → Audio with the Measure ReplayGain block mid-run, progress and Cancel showing) -->
+<!-- shot: settings-measure-replaygain -->
 
 Measuring needs **Analyze untagged tracks** in Settings → Audio, which is on by default. Turning it off stops new measurements from starting. It doesn't throw away any that are already done.
 
@@ -42,7 +42,7 @@ An album gets an album gain once every track on it has a gain, whether from its 
 - **measured — not in file**: Oscine measured it, and the file doesn't have it.
 - **measured — staged**: Oscine measured it, and it's waiting in Tag write-back.
 
-<!-- shot-pending: track-info-rg-source (S-10: Track Info with the ReplayGain Source row reading "measured — not in file") -->
+<!-- shot: track-info-rg-source -->
 
 ## Staging measured values for your files
 

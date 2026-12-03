@@ -7,6 +7,8 @@ section: App
 
 Oscine ships a fixed set of shortcuts, and they can't be rebound yet. You'll find the list in the app under **Help → Keyboard shortcuts**, and everything is here too. On a Mac keyboard, read **Ctrl** as **⌘** throughout. The app accepts both.
 
+<!-- shot: keyboard-shortcuts -->
+
 Every shortcut, **Ctrl+K** included, stands down while you're typing in a text field, so typing a space or an arrow in a search box never touches playback.
 
 ## The command palette
@@ -60,7 +62,7 @@ On Now Playing:
 
 The thirteen effects, tuning, and the other visualizer settings are in [Stage](/learn/stage).
 
-<!-- shot-pending: stage-visualizer (S-10: Linux + discrete GPU only until W23-15 passes) -->
+<!-- shot: stage-visualizer -->
 
 ## Media keys
 
