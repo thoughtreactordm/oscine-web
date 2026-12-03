@@ -1,10 +1,20 @@
 <script setup lang="ts">
-import { centeredUi } from "./tour";
+import type { TourShots } from "../../data/tour-shots";
+import { SHOT_ALTS } from "../../data/learn-shots";
+import TourShot from "../TourShot.vue";
+import { sectionUi, sizes } from "./tour";
+
+defineProps<{ shots: TourShots }>();
 </script>
 
-<!-- Copy only until S-10 brings the shots. -->
 <template>
-  <UPageSection id="noctalia" title="Noctalia sync" class="section-rule" :ui="centeredUi">
+  <UPageSection
+    id="noctalia"
+    title="Noctalia sync"
+    orientation="horizontal"
+    class="section-rule"
+    :ui="sectionUi"
+  >
     <template #description>
       <p>
         If you run the Noctalia shell on Linux, Oscine can take its colors from your desktop. Pick
@@ -16,5 +26,7 @@ import { centeredUi } from "./tour";
         theme, or with the album art if you've set it to follow.
       </p>
     </template>
+
+    <TourShot :shot="shots.themeNoctalia" :alt="SHOT_ALTS['theme-noctalia']" :sizes="sizes.half" />
   </UPageSection>
 </template>

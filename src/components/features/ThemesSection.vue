@@ -40,19 +40,19 @@ defineProps<{ shots: TourShots }>();
         </figure>
         <figure class="min-w-0">
           <TourShot
-            :shot="shots.themeOscineLight"
-            :alt="SHOT_ALTS['theme-oscine-light']"
-            :sizes="sizes.trio"
-          />
-          <figcaption class="mt-2.5 text-sm text-muted">Oscine light</figcaption>
-        </figure>
-        <figure class="min-w-0 sm:mt-8">
-          <TourShot
             :shot="shots.themeNocturne"
             :alt="SHOT_ALTS['theme-nocturne']"
             :sizes="sizes.trio"
           />
           <figcaption class="mt-2.5 text-sm text-muted">Nocturne</figcaption>
+        </figure>
+        <figure class="min-w-0 sm:mt-8">
+          <TourShot
+            :shot="shots.themeHighContrast"
+            :alt="SHOT_ALTS['theme-high-contrast']"
+            :sizes="sizes.trio"
+          />
+          <figcaption class="mt-2.5 text-sm text-muted">High Contrast light</figcaption>
         </figure>
       </div>
       <div class="mt-8">

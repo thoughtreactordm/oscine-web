@@ -1,14 +1,24 @@
 <script setup lang="ts">
-import { centeredUi } from "./tour";
+import type { TourShots } from "../../data/tour-shots";
+import { SHOT_ALTS } from "../../data/learn-shots";
+import TourShot from "../TourShot.vue";
+import { sectionUi, sizes } from "./tour";
+
+defineProps<{ shots: TourShots }>();
 </script>
 
 <!--
-  Copy only until S-10 brings the shots. Gating: describe measuring and review,
-  not writing values to files (held until the app's Windows run passes), and
-  leave Opus out (not measured yet).
+  Gating: describe measuring and review, not writing values to files (held
+  until the app's Windows run passes), and leave Opus out (not measured yet).
 -->
 <template>
-  <UPageSection id="replaygain" title="ReplayGain" class="section-rule" :ui="centeredUi">
+  <UPageSection
+    id="replaygain"
+    title="ReplayGain"
+    orientation="horizontal"
+    class="section-rule"
+    :ui="sectionUi"
+  >
     <template #description>
       <p>
         ReplayGain keeps your library at an even volume, so a quiet old record and a loud new
@@ -25,5 +35,7 @@ import { centeredUi } from "./tour";
         whatever each file has now and labeled with where each number came from.
       </p>
     </template>
+
+    <TourShot :shot="shots.settingsMeasureReplaygain" :alt="SHOT_ALTS['settings-measure-replaygain']" :sizes="sizes.half" />
   </UPageSection>
 </template>

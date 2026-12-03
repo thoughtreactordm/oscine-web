@@ -27,7 +27,7 @@ Move the pointer to the top-right corner of the Stage and you'll find **Show lyr
 
 A visualizer takes over the backdrop and moves the record up into the corner, with the lyrics still beside it. To turn one on, use **Show visualizer** in the top-right corner, press **Ctrl+Shift+V**, or switch on **Visualizer on the Now Playing view** in Settings → Interface.
 
-<!-- shot-pending: stage-visualizer (S-10: Linux + discrete GPU only until W23-15 passes) -->
+<!-- shot: stage-visualizer -->
 
 Visualizers start from the blurred cover rather than cutting to black. Some grow straight out of it, and the others fade in over it. When you pause, the picture holds for a few seconds, then settles back into the cover and stops drawing.
 
@@ -61,7 +61,7 @@ If you'd like a change with every song, set **Change visualizer on track change*
 
 The same bar at the top has **Tune this effect**. Each effect has its own sliders: Bars has Height, Cap fall speed, Cap hold, and Reflection, Murmuration has Flock speed, Flock size, Wander, Streak length, and Streak width, and so on. Oscine remembers your tuning for each effect separately, and **Reset** puts one back the way it shipped.
 
-<!-- shot-pending: stage-visualizer-tune (S-10: the Tune this effect popover open over a visualizer) -->
+<!-- shot: stage-visualizer-tune -->
 
 ### Quality and graphics
 

@@ -53,17 +53,10 @@ const SECTIONS: Record<SectionId, Component> = {
 };
 
 /**
- * Sections with no shots yet (S-10 brings them). They take no `shots` prop, and
- * handing them one would fall through onto the <section> as an attribute.
+ * Sections without a shot. They take no `shots` prop, and handing them one
+ * would fall through onto the <section> as an attribute.
  */
-const COPY_ONLY = new Set<SectionId>([
-  "lyrics",
-  "visualizers",
-  "scrobbling",
-  "replaygain",
-  "agent-access",
-  "noctalia",
-]);
+const COPY_ONLY = new Set<SectionId>(["lyrics", "scrobbling", "agent-access"]);
 
 const headerUi = {
   title: "text-left",

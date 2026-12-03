@@ -1,14 +1,24 @@
 <script setup lang="ts">
-import { centeredUi } from "./tour";
+import type { TourShots } from "../../data/tour-shots";
+import { SHOT_ALTS } from "../../data/learn-shots";
+import TourShot from "../TourShot.vue";
+import { sectionUi, sizes } from "./tour";
+
+defineProps<{ shots: TourShots }>();
 </script>
 
 <!--
-  Copy only until S-10 brings the shots. Gating: no claims about Windows or
-  integrated GPUs until W23-15 passes, and the flash guard limits flashing,
-  never "photosensitivity-safe".
+  Gating: no claims about Windows or integrated GPUs until W23-15 passes, and
+  the flash guard limits flashing, never "photosensitivity-safe".
 -->
 <template>
-  <UPageSection id="visualizers" title="Visualizers" class="section-rule" :ui="centeredUi">
+  <UPageSection
+    id="visualizers"
+    title="Visualizers"
+    orientation="horizontal"
+    class="section-rule"
+    :ui="sectionUi"
+  >
     <template #description>
       <p>
         Turn on a visualizer and the Stage background moves with whatever's playing. The cover and
@@ -25,5 +35,7 @@ import { centeredUi } from "./tour";
         if your system is set to reduce motion, they stay off.
       </p>
     </template>
+
+    <TourShot :shot="shots.stageVisualizer" :alt="SHOT_ALTS['stage-visualizer']" :sizes="sizes.half" />
   </UPageSection>
 </template>

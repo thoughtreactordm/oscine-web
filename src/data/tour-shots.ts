@@ -11,8 +11,11 @@ import libraryHero from '../assets/screenshots/library-hero.png'
 import tunedeckArtist from '../assets/screenshots/tunedeck-artist.png'
 import tunedeckRelated from '../assets/screenshots/tunedeck-related.png'
 import themeOscineDark from '../assets/screenshots/theme-oscine-dark.png'
-import themeOscineLight from '../assets/screenshots/theme-oscine-light.png'
 import themeNocturne from '../assets/screenshots/theme-nocturne.png'
+import themeHighContrast from '../assets/screenshots/theme-high-contrast.png'
+import themeNoctalia from '../assets/screenshots/theme-noctalia.png'
+import stageVisualizer from '../assets/screenshots/stage-visualizer.png'
+import settingsMeasureReplaygain from '../assets/screenshots/settings-measure-replaygain.png'
 import themeEditor from '../assets/screenshots/theme-editor.png'
 import curateDiscover from '../assets/screenshots/curate-discover.png'
 import stage from '../assets/screenshots/stage.png'
@@ -33,8 +36,11 @@ const SHOTS = {
   tunedeckArtist: [tunedeckArtist, 'tunedeck-artist'],
   tunedeckRelated: [tunedeckRelated, 'tunedeck-related'],
   themeOscineDark: [themeOscineDark, 'theme-oscine-dark'],
-  themeOscineLight: [themeOscineLight, 'theme-oscine-light'],
   themeNocturne: [themeNocturne, 'theme-nocturne'],
+  themeHighContrast: [themeHighContrast, 'theme-high-contrast'],
+  themeNoctalia: [themeNoctalia, 'theme-noctalia'],
+  stageVisualizer: [stageVisualizer, 'stage-visualizer'],
+  settingsMeasureReplaygain: [settingsMeasureReplaygain, 'settings-measure-replaygain'],
   themeEditor: [themeEditor, 'theme-editor'],
   curateDiscover: [curateDiscover, 'curate-discover'],
   stage: [stage, 'stage'],
@@ -61,18 +67,18 @@ const SECTION_SHOTS: Record<SectionId, readonly ShotKey[]> = {
   playback: ['trackInfo'],
   stage: ['stage', 'zen'],
   lyrics: [],
-  visualizers: [],
+  visualizers: ['stageVisualizer'],
   equalizer: ['toolsEqualizer'],
   tunedeck: ['tunedeckArtist', 'tunedeckRelated'],
   'curate-discover': ['curateDiscover'],
   stats: ['stats'],
   scrobbling: [],
   'tag-editing': ['tagEditor', 'toolsWriteback'],
-  replaygain: [],
+  replaygain: ['settingsMeasureReplaygain'],
   'cd-ripping': ['toolsCdrip'],
   'agent-access': [],
-  themes: ['themeOscineDark', 'themeOscineLight', 'themeNocturne', 'themeEditor'],
-  noctalia: [],
+  themes: ['themeOscineDark', 'themeNocturne', 'themeHighContrast', 'themeEditor'],
+  noctalia: ['themeNoctalia'],
   'quick-access': ['palette', 'quickMenu']
 }
 

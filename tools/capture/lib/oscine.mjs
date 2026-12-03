@@ -518,6 +518,19 @@ export async function setBaseState(cdp) {
     // profile remembers: Stage shots show the cover unless a recipe says so.
     const visualizer = capture.store('visualizer');
     if (visualizer.wanted) visualizer.toggle();
+    await capture.unwrap(window.oscine.settings.set({ key: 'interface.visualizerQuality', value: 'auto' }));
+    // The settings shots turn these on; the title bar shows an agent indicator
+    // while the server runs, and Noctalia recolors every surface.
+    await capture.unwrap(window.oscine.settings.set({ key: 'mcp.enabled', value: false }));
+    await capture.unwrap(window.oscine.settings.set({ key: 'theme.colorSource', value: 'oscine' }));
+    // The Measure shot stages a mid-run job in the store; read the real one back.
+    await capture.store('replayGain').refresh();
+    // The library-year-sort shot shows the Year column and sorts by it.
+    const columns = capture.store('trackColumns');
+    if (columns.isVisible('year')) columns.toggleVisible('year');
+    const tracks = capture.store('trackList');
+    if (tracks.sort !== 'artist') tracks.setSort('artist');
+    if (tracks.direction !== 'asc') tracks.setSort('artist');
     // And the library's browse state: the library-flythrough flow selects an
     // artist, which would otherwise filter every later Library shot.
     const browse = capture.store('browse');

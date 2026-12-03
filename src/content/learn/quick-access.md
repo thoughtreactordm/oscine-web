@@ -38,7 +38,7 @@ The search box in the title bar opens the same palette. You can hide that search
 
 The title bar has a **Tools** menu with **Tag write-back**, **Rip CD**, and **Equalizer**, followed by an **Equalizer on** switch and an **Equalizer preset** submenu that shows which curve is live. The Tools tab has the same list: its icon opens the tab, and the small arrow beside it opens the menu. Either way, you can turn the EQ on or switch presets from any tab.
 
-<!-- shot-pending: tools-menu (S-10: the Tools split button with its menu open, Equalizer preset submenu showing) -->
+<!-- shot: tools-menu-detail -->
 
 ## Quick Menu
 

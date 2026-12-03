@@ -25,7 +25,7 @@ It speaks MCP over Streamable HTTP. **Port** changes 47318 if something else nee
 
 Every request has to carry the token as an `Authorization: Bearer` header. Oscine creates the token the first time you turn agent access on and keeps it in your system's secure storage. If secure storage isn't available, the server doesn't start. In Settings you can show the token, copy it, or **Regenerate** it, which takes a second press to confirm and disconnects any agent that was using the old one. Requests from web pages are refused outright.
 
-<!-- shot-pending: settings-agent-access (S-10: Settings → Agent access with the server listening, token masked, and the Claude Code tab showing) -->
+<!-- shot: agent-access-detail -->
 
 ## The three switches
 

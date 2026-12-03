@@ -34,7 +34,7 @@ You choose what actually gets written. Tick a whole row, or a single field withi
 
 The review's header has **Stage measured ReplayGain**, which sets the gain values Oscine has measured aside for writing to your files. Writing ReplayGain into files is on hold in this release while the Windows side is tested. Staged values are kept, and the review tells you they'll join it once the hold lifts. Playback uses measured gain either way.
 
-<!-- shot-pending: track-info-rg-source (S-10: Track Info with the ReplayGain Source row reading "measured — not in file") -->
+<!-- shot: tools-writeback-replaygain -->
 
 <!-- gate: W25. When the ReplayGain write path is unheld: staged gain joins the review and ticked values are written. Add the split-album warning ("This selection splits an album") and the Differs badge (file already has an album gain more than 0.1 dB from the measured one; unticked by default). Update "What never happens on its own" below. -->
 

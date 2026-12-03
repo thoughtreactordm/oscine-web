@@ -15,7 +15,6 @@ export const SHOT_ALTS: Record<string, string> = {
     'The right-hand drawer open on the Track tab, showing format, ReplayGain, and play counts.',
   'tunedeck-related':
     'The right-hand drawer on Related, listing the rest of the album and looser matches.',
-  'tunedeck-playing': 'The right-hand drawer on Playing, with the queue and a recent trail.',
   'theme-oscine-dark': 'The library window in a dark amber-on-taupe look.',
   'theme-oscine-light': 'The library window in a light amber-on-taupe look.',
   'theme-nocturne': 'The library window in a cold blue-grey look.',
@@ -42,10 +41,28 @@ export const SHOT_ALTS: Record<string, string> = {
   'pillar-theme-picker': 'The Theme tokens window with color-role ramps.',
   'explore-discover': 'Discover shelves of album cards, starting with Built for you.',
   'explore-stats': 'A listening range picker above play totals, a daily chart, and top tracks.',
-  'column-chooser':
-    'The Songs toolbar with Title, Artist, Album, and Time headers above the track list.',
   og: "Oscine's library with the sidebar, a song list, and the now-playing bar.",
-  'themes-trio': 'Three library windows side by side in dark, light, and blue-grey looks.'
+  'theme-high-contrast': 'The library window in a light blue-on-white look with crisp dividers.',
+  'theme-noctalia':
+    'Theme settings with Color source set to Noctalia desktop, the window in neutral grays.',
+  'library-year-sort':
+    'The song list sorted by a Year column, oldest first, one album after another.',
+  'stage-visualizer':
+    'Now Playing with the cover moved to the corner and a flock of amber particles swirling behind it.',
+  'stage-visualizer-tune':
+    'The Bars visualizer behind an open tuning panel with Height, Cap fall speed, Cap hold, and Reflection sliders.',
+  'keyboard-shortcuts':
+    'A Keyboard shortcuts window listing playback and navigation keys over the library.',
+  'tools-menu-detail':
+    'The Tools menu with Tag write-back, Rip CD, Equalizer, an Equalizer on switch, and an Equalizer preset submenu.',
+  'agent-access-detail':
+    'The local agent server listening, with a masked token, Regenerate, and a Claude Code setup command.',
+  'track-info-rg-source':
+    'Track details scrolled to ReplayGain, with gains, peaks, and a Source row reading measured, not in file.',
+  'tools-writeback-replaygain':
+    'Tag write-back after Stage measured ReplayGain, noting 191 tracks staged while ReplayGain writes are on hold.',
+  'settings-measure-replaygain':
+    'Audio settings with Measure ReplayGain mid-run: 96 of 230 tracks, a progress bar, and Cancel.'
 }
 
 export function shotAlt(key: string): string {
