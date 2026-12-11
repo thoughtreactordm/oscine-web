@@ -536,7 +536,7 @@ export async function setBaseState(cdp) {
     const browse = capture.store('browse');
     for (const facet of [browse.genres, browse.artists, browse.albums]) facet?.clearSelection?.();
     browse.searchInput = '';
-    await capture.route('library');
+    await capture.route('collections');
     return true;
   `)
 }
