@@ -27,13 +27,13 @@ Nothing here is permanent. You can change any of it later in Settings. To go thr
 
 ## Add a library folder
 
-To add more music later, use **Library → Add music folder…** in the title bar menu, or **Add folder…** in the Library sidebar. Oscine scans the folder, reads tags, and builds artwork thumbnails. You can add as many folders as you like.
+To add more music later, use **Library → Add music folder…** in the title bar menu, or **Add folder…** in the Collections sidebar. Oscine scans the folder, reads tags, and builds artwork thumbnails. You can add as many folders as you like.
 
 A watcher keeps the library in step when you add or remove files outside the app. You can turn that off in Settings if you'd rather rescan by hand. The same Library menu rescans one folder or all of them whenever you want.
 
 ## Find something and play it
 
-The Library sidebar has **Genres & tags**, **Artists**, and **Albums**, plus a folder picker, and the song list fills the rest of the window. Double-click a song to play it (you can change what a double-click does). Double-click an artist or album to play all of it.
+The **Collections** sidebar has **Genres & tags**, **Artists**, and **Albums**, plus a folder picker, and the song list fills the rest of the window. Double-click a song to play it (you can change what a double-click does). Double-click an artist or album to play all of it.
 
 Hover the seek bar to see the time at that point before you click.
 
@@ -49,6 +49,7 @@ Hover the seek bar to see the time at that point before you click.
 - **Last.fm and ListenBrainz**: scrobble to either or both. Last.fm signs you in through your browser, and ListenBrainz takes a user token you paste from your account. See [Stats](/learn/stats) for what gets sent.
 - **Podcasts**, if you want shows next to the library. Episodes download, then play, and they stay out of your music list.
 - **Noctalia** on Linux: if your desktop uses Noctalia, Oscine can take its colors from there. See [Themes](/learn/themes).
+- **Window, tray, and startup** (Settings → Window & Startup): hide window controls on tiling window managers like Hyprland, Sway, i3, or niri (**Automatic** handles this for you), close to the system tray while playback keeps going, launch at login, or reopen your last playlist and podcast tabs. You can also **Export settings…** and **Import settings…** from the bottom of Settings to move preferences between machines.
 
 ## ReplayGain
 
@@ -56,8 +57,8 @@ Volume levelling works from the ReplayGain values stored in your files. If some 
 
 ## Updating
 
-Open **Settings → About** and click **Check for updates**. With the Windows installer or the AppImage, Oscine shows **Download update** when a new version is out, then **Restart to install** once it has it. The update goes in when you click that, not when you quit. The `.deb` can check too, but it can't replace itself: it points you to the new release, and you install that package the same way you installed the first one. Oscine only checks when you ask.
+Open **Settings → About** and click **Check for updates**, or turn on **Tell me about new versions when Oscine opens** to get a notification on launch. With the Windows installer or the AppImage, Oscine shows **Download update** when a new version is out, then **Restart to install** once it has it. The update goes in when you click that, not when you quit. The `.deb` can check too, but it can't replace itself: it points you to the new release, and you install that package the same way you installed the first one. Nothing is downloaded until you choose to.
 
 Updating from inside the app works from Oscine 1.1.3 on. If you're on an earlier version, install the latest build from the [download page](/download) once, and updates work from Settings after that.
 
-More in [Library](/learn/library), [Tunedeck](/learn/tunedeck), and [Themes](/learn/themes).
+More in [Library](/learn/library), [Playback & audio](/learn/playback), [Tunedeck](/learn/tunedeck), and [Themes](/learn/themes).

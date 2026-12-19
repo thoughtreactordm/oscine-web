@@ -13,14 +13,19 @@ import { centeredUi } from "./tour";
     <template #description>
       <p>
         Oscine has no AI built in. If you already use an agent like Claude Code, you can turn on a
-        local connection in Settings and let it work with your library, like building playlists or
-        suggesting tag fixes. It's off by default, it only listens on your own computer, and each
-        kind of access has its own switch.
+        local connection in Settings and let it work with your library — reading your collection,
+        organizing playlists (including smart playlists) and tags, or proposing tag fixes. It's off
+        by default, it only listens on your own computer, and each capability has its own switch.
       </p>
       <p class="mt-4">
         Whatever the agent reads, including your listening history, goes to the AI service it runs
         on. Tag changes it suggests wait in the Tools tab with everything else, and nothing reaches
-        your files until you click Apply.
+        your files until you write them in Tag write-back.
+      </p>
+      <p class="mt-4">
+        <ULink to="/learn/agent-access" class="text-sm font-medium text-primary hover:underline">
+          Read the Agent access guide →
+        </ULink>
       </p>
     </template>
   </UPageSection>

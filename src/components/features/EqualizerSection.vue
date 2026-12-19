@@ -31,6 +31,11 @@ defineProps<{ shots: TourShots }>();
       <p class="mt-4">
         A preamp with auto-gain and a clip indicator help keep the bolder curves from distorting.
       </p>
+      <p class="mt-4">
+        <ULink to="/learn/equalizer" class="text-sm font-medium text-primary hover:underline">
+          Read the Equalizer guide →
+        </ULink>
+      </p>
     </template>
 
     <TourShot :shot="shots.toolsEqualizer" :alt="SHOT_ALTS['tools-equalizer']" :sizes="sizes.half" />

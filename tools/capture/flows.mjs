@@ -30,7 +30,7 @@ export const FLOWS = {
     at: 12,
     poster: 0,
     async setup(app) {
-      await app.eval(`await capture.route('library'); return true;`)
+      await app.eval(`await capture.route('collections'); return true;`)
     },
     async script(r) {
       await r.hold(0.6)
@@ -78,7 +78,7 @@ export const FLOWS = {
     at: 12,
     poster: 0,
     async setup(app) {
-      await app.eval(`await capture.route('library'); return true;`)
+      await app.eval(`await capture.route('collections'); return true;`)
     },
     async script(r) {
       await r.hold(0.6)
@@ -166,7 +166,7 @@ export const FLOWS = {
       await r.hold(0.3)
       await r.play({ album: 'Premium Silence' })
       await r.click({ label: 'Reactive color' }, { after: 1.4 })
-      await r.route('library')
+      await r.route('collections')
       await r.hold(0.8)
       await r.play({ album: 'Files We Used To Have' }, { after: 1.8 })
     }

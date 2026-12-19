@@ -25,6 +25,11 @@ defineProps<{ shots: TourShots }>();
         <ULink to="/features/tools#replaygain" class="text-primary">ReplayGain</ULink> values,
         playback can use them by track or by album to keep the volume even.
       </p>
+      <p class="mt-4">
+        <ULink to="/learn/playback" class="text-sm font-medium text-primary hover:underline">
+          Read the Playback &amp; audio guide →
+        </ULink>
+      </p>
     </template>
 
     <TourShot

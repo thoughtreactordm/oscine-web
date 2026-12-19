@@ -27,6 +27,11 @@ const services = [
         Discord presence shows what you're listening to on your profile, with the album
         art and a status line you can word however you like.
       </p>
+      <p class="mt-4">
+        <ULink to="/learn/stats" class="text-sm font-medium text-primary hover:underline">
+          Read the Scrobbling &amp; Discord guide →
+        </ULink>
+      </p>
     </template>
   </UPageSection>
 </template>

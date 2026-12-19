@@ -25,6 +25,11 @@ defineProps<{ shots: TourShots }>();
         Zen mode drops the title bar, the tabs, and the transport controls and goes fullscreen. Put
         it up on a TV or a second monitor and leave it running.
       </p>
+      <p class="mt-4">
+        <ULink to="/learn/stage" class="text-sm font-medium text-primary hover:underline">
+          Read the Stage &amp; Zen guide →
+        </ULink>
+      </p>
     </template>
 
     <ShotStack>

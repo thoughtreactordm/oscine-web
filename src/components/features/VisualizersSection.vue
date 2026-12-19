@@ -34,6 +34,11 @@ defineProps<{ shots: TourShots }>();
         Visualizers stay off until you turn them on. Every one of them limits sudden flashing, and
         if your system is set to reduce motion, they stay off.
       </p>
+      <p class="mt-4">
+        <ULink to="/learn/stage" class="text-sm font-medium text-primary hover:underline">
+          Read the Visualizers guide →
+        </ULink>
+      </p>
     </template>
 
     <TourShot :shot="shots.stageVisualizer" :alt="SHOT_ALTS['stage-visualizer']" :sizes="sizes.half" />

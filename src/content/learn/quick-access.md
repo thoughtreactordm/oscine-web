@@ -32,7 +32,7 @@ Actions under `>` cover playback (**Play / Pause**, **Next track**, **Toggle shu
 
 Settings under `/` work in place when they can. An on/off setting flips, and a setting with a short list of choices moves to the next one. Anything that needs a number, a slider, a folder, or some text takes you to its row in Settings instead.
 
-The search box in the title bar opens the same palette. You can hide that search box, or hide the tab bar and get around with the palette alone, from Interface settings.
+The search box in the title bar opens the same palette. You can hide that search box, hide the tab bar to navigate with the palette and shortcuts alone, or add optional title-bar buttons for color mode and Zen mode from **Settings → Window & Startup**.
 
 ## The Tools menu
 

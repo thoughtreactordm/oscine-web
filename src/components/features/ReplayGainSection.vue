@@ -34,6 +34,11 @@ defineProps<{ shots: TourShots }>();
         Measured values wait in the Tools tab with the rest of your staged tag changes, next to
         whatever each file has now and labeled with where each number came from.
       </p>
+      <p class="mt-4">
+        <ULink to="/learn/replaygain" class="text-sm font-medium text-primary hover:underline">
+          Read the ReplayGain guide →
+        </ULink>
+      </p>
     </template>
 
     <TourShot :shot="shots.settingsMeasureReplaygain" :alt="SHOT_ALTS['settings-measure-replaygain']" :sizes="sizes.half" />

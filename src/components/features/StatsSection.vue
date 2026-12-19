@@ -21,6 +21,11 @@ defineProps<{ shots: TourShots }>();
         range you pick. Every listen is recorded with the tags it had at the time, so renaming a
         track or reorganizing your folders later won't rewrite last year's numbers.
       </p>
+      <p class="mt-4">
+        <ULink to="/learn/stats" class="text-sm font-medium text-primary hover:underline">
+          Read the Stats guide →
+        </ULink>
+      </p>
     </template>
 
     <TourShot :shot="shots.stats" :alt="SHOT_ALTS.stats" :sizes="sizes.half" />

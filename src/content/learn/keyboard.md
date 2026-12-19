@@ -41,7 +41,7 @@ Space also stands down when a button or link has focus, so pressing it activates
 
 | Key | Action |
 |---|---|
-| **Ctrl+1**–**Ctrl+7** | Jump to a tab by its position, from Library through Settings |
+| **Ctrl+1**–**Ctrl+7** | Jump to a tab by its position, from Collections through Settings |
 | **Ctrl+K** | Open or close the command palette |
 | **Ctrl+F** | Focus search |
 | **Esc** | Close the palette |
@@ -70,4 +70,4 @@ Your keyboard's **media keys** control Oscine through the operating system, so t
 
 ## Double-click
 
-What a double-click does to a song is up to you: play it now, play it next, add it to the queue, or add it to the open playlist. **Enter** on the focused row does the same thing. A separate setting covers double-clicking an artist or album, so a whole record can behave differently from a single track. Choose both in Interface settings.
+What a double-click does to a song is up to you: play it now, play it next, add it to the queue, or add it to the open playlist. **Enter** on the focused row does the same thing. A separate setting covers double-clicking an artist or album in the Collections sidebar, so a whole record can behave differently from a single track. Choose both in Settings → Interface.

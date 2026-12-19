@@ -57,26 +57,26 @@ export class UnmatchedReleaseAssetsError extends Error {
 }
 
 const FALLBACK: Release = {
-  version: '1.1.4',
-  tag: 'v1.1.4',
-  htmlUrl: `${GITHUB_URL}/releases/tag/v1.1.4`,
+  version: '1.2.1',
+  tag: 'v1.2.1',
+  htmlUrl: `${GITHUB_URL}/releases/tag/v1.2.1`,
   windows: {
-    name: 'Oscine-Setup-1.1.4.exe',
-    url: `${GITHUB_URL}/releases/download/v1.1.4/Oscine-Setup-1.1.4.exe`,
+    name: 'Oscine-Setup-1.2.1.exe',
+    url: `${GITHUB_URL}/releases/download/v1.2.1/Oscine-Setup-1.2.1.exe`,
     size: null,
     sha256: null
   },
   linux: {
     kind: 'packages',
     appImage: {
-      name: 'Oscine-1.1.4.AppImage',
-      url: `${GITHUB_URL}/releases/download/v1.1.4/Oscine-1.1.4.AppImage`,
+      name: 'Oscine-1.2.1.AppImage',
+      url: `${GITHUB_URL}/releases/download/v1.2.1/Oscine-1.2.1.AppImage`,
       size: null,
       sha256: null
     },
     deb: {
-      name: 'oscine_1.1.4_amd64.deb',
-      url: `${GITHUB_URL}/releases/download/v1.1.4/oscine_1.1.4_amd64.deb`,
+      name: 'oscine_1.2.1_amd64.deb',
+      url: `${GITHUB_URL}/releases/download/v1.2.1/oscine_1.2.1_amd64.deb`,
       size: null,
       sha256: null
     }

@@ -230,7 +230,7 @@ async function prepareShot(cdp, key, manifest) {
   if (key === 'onboarding') {
     await cdp.evaluate(`
       const capture = window.__oscineCapture;
-      await capture.route('library');
+      await capture.route('collections');
       // Recreate the first-launch frame on a reused profile. The root itself is
       // still safely in SQLite and ensureLibrary refreshes these stores after
       // this shot; only the renderer projection is cleared for the dimmed page
