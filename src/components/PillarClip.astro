@@ -16,7 +16,9 @@ interface Props {
 }
 
 const { webm, mp4, poster, label } = Astro.props
-const still = await getImage({ src: poster, width: 1280, format: 'webp', quality: 72 })
+// Pillars render at ~611px wide on desktop (lg:col-span-7 inside 72rem), so a
+// 720px poster keeps file weight low without looking soft before video decode.
+const still = await getImage({ src: poster, width: 720, format: 'webp', quality: 72 })
 ---
 
 <video
