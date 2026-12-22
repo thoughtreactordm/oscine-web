@@ -40,15 +40,47 @@ const blooms = {
 
 // The still is the video's poster, so it's also what reduced-motion visitors
 // (and anyone before the first frame decodes) see. It matches the video's
-// opening frame, so playback starting doesn't jump.
-const heroPoster = await getImage({ src: libraryHero, width: 1920, format: 'webp' })
+// opening frame, so playback starting doesn't jump. Sized to the hero track's
+// 64rem (1024px) max width so it isn't oversized for the LCP slot.
+const heroPoster = await getImage({ src: libraryHero, width: 1024, format: 'webp', quality: 75 })
+
+const siteUrl = Astro.site?.href ?? 'https://www.oscine.app/'
+const homeDescription =
+  'Oscine is a free, customizable music player for Windows and Linux that plays the library you already own. It has a parametric equalizer, CD ripping, tag editing, and ReplayGain measurement built in.'
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Oscine',
+    url: siteUrl,
+    description: homeDescription
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Oscine',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Windows, Linux',
+    softwareVersion: release.version,
+    url: siteUrl,
+    downloadUrl: new URL('/download/', siteUrl).href,
+    description: homeDescription,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD'
+    }
+  }
+]
 ---
 
 <BaseLayout
   title="A Future Forward Music Player · Oscine"
-  description="Oscine is a free, customizable music player for Windows and Linux that plays the library you already own. It has a parametric equalizer, CD ripping, tag editing, and ReplayGain measurement built in."
+  description={homeDescription}
+  jsonLd={jsonLd}
   zoom
 >
+  <link slot="head" rel="preload" as="image" href={heroPoster.src} fetchpriority="high" />
   <HomeLanding release={release} blooms={blooms}>
     {/* Islands take their slot from a Fragment: a `slot` prop on the island
         itself reaches the client but not the server render, and Vue reports
@@ -97,6 +129,7 @@ const heroPoster = await getImage({ src: libraryHero, width: 1920, format: 'webp
       slot="tunedeck-track"
       src={tunedeckTrack}
       alt={shotAlt('tunedeck-track')}
+      widths={[640, 1280]}
       sizes="(min-width: 1024px) 36rem, 100vw"
     />
     <Screenshot

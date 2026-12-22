@@ -10,6 +10,11 @@ import { centeredUi } from "./tour";
         from a .lrc file next to the track or from the file's own tags, and with online lookups on
         it can find them on LRCLIB.
       </p>
+      <p class="mt-4">
+        <ULink to="/learn/stage" class="text-sm font-medium text-primary hover:underline">
+          Read about lyrics on the Stage →
+        </ULink>
+      </p>
     </template>
   </UPageSection>
 </template>

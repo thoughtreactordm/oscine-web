@@ -150,25 +150,33 @@ export class Recorder {
    */
   async start(prepare) {
     await this.#cdp.evaluate(`${clockSource}; ${LOCATE_SOURCE}; return true;`)
+    await this.#seal()
+    // Let any hover-out transition from the seal sweep finish before the clock freezes animations.
+    await this.eval(`await capture.nextFrames(2); return true;`)
     const result = await this.#cdp.evaluate(
       `return window.__captureClock.install({ fps: ${this.fps}, audio: ${this.audio} })`,
       15_000
     )
     this.#installed = true
-    await this.#seal()
     if (prepare) await prepare(this)
     await this.#frame()
     return result
   }
 
   async stop() {
-    if (!this.#installed) return null
-    this.#installed = false
     if (this.#sealed) {
       this.#sealed = false
       await this.#cdp.send('Input.setIgnoreInputEvents', { ignore: false }).catch(() => {})
     }
+    if (!this.#installed) return null
+    this.#installed = false
     return this.#cdp.evaluate(`return window.__captureClock.uninstall()`, 15_000)
+  }
+
+  /** Move the synthetic pointer off-page so stale :hover cannot re-trigger under overlays or route cuts. */
+  async #parkPointer() {
+    await this.#mouse('mouseMoved', -20, -20)
+    this.pointer = null
   }
 
   /**
@@ -300,12 +308,14 @@ export class Recorder {
   }
 
   /** A real (trusted) click at the target's center, then `after` seconds of frames. */
-  async click(target, { after = 0, button = 'left', clickCount = 1 } = {}) {
+  async click(target, { after = 0, button = 'left', clickCount = 1, keepHover = false } = {}) {
     const { x, y } = await this.locate(target)
+    const buttons = button === 'right' ? 2 : button === 'middle' ? 4 : 1
     await this.#mouse('mouseMoved', x, y)
-    await this.#mouse('mousePressed', x, y, { button, buttons: 1, clickCount })
+    await this.#mouse('mousePressed', x, y, { button, buttons, clickCount })
     await this.#mouse('mouseReleased', x, y, { button, buttons: 0, clickCount })
-    this.pointer = { x, y }
+    if (keepHover) this.pointer = { x, y }
+    else await this.#parkPointer()
     if (after > 0) await this.hold(after)
   }
 
@@ -313,7 +323,7 @@ export class Recorder {
    * Press on a target and drag it by { dx, dy } (CSS px) over `seconds`,
    * recording the whole gesture.
    */
-  async drag(target, { dx = 0, dy = 0, seconds = 1, ease = 'inOut' } = {}) {
+  async drag(target, { dx = 0, dy = 0, seconds = 1, ease = 'inOut', keepHover = false } = {}) {
     const from = await this.locate(target)
     await this.#mouse('mouseMoved', from.x, from.y)
     await this.#mouse('mousePressed', from.x, from.y, { button: 'left', buttons: 1, clickCount: 1 })
@@ -322,7 +332,8 @@ export class Recorder {
       return this.#mouse('mouseMoved', from.x + dx * e, from.y + dy * e, { button: 'left', buttons: 1 })
     })
     await this.#mouse('mouseReleased', from.x + dx, from.y + dy, { button: 'left', buttons: 0, clickCount: 1 })
-    this.pointer = { x: from.x + dx, y: from.y + dy }
+    if (keepHover) this.pointer = { x: from.x + dx, y: from.y + dy }
+    else await this.#parkPointer()
   }
 
   /** Press a key (see KEYS, or a single character) with optional modifiers. */
@@ -395,6 +406,7 @@ export class Recorder {
 
   /** Navigate to a route by name. */
   async route(name, { after = 0 } = {}) {
+    await this.#parkPointer()
     await this.eval(`await capture.route(${JSON.stringify(name)}); return true;`)
     if (after > 0) await this.hold(after)
   }

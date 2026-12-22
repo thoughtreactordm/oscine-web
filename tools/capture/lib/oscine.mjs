@@ -237,12 +237,14 @@ export async function launchOscine({ paths, port, electronArgs = [], viewport = 
   const logTail = () => appLog.slice(-30).join('\n')
 
   console.log(`Launching Oscine with XDG_CONFIG_HOME=${paths.configHome}`)
+  const env = { ...process.env, XDG_CONFIG_HOME: paths.configHome }
+  delete env.ELECTRON_RUN_AS_NODE
   const child = spawn(
     'npm',
     ['run', 'dev', '--', '--', `--remote-debugging-port=${port}`, ...electronArgs],
     {
       cwd: paths.appDir,
-      env: { ...process.env, XDG_CONFIG_HOME: paths.configHome },
+      env,
       detached: process.platform !== 'win32',
       stdio: ['ignore', 'pipe', 'pipe']
     }

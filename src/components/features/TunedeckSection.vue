@@ -27,6 +27,11 @@ defineProps<{ shots: TourShots }>();
         genre, year, or folder. Turn on online lookups and the Artist tab fills in with a biography
         and band line-ups. Leave them off and everything from your own library still works.
       </p>
+      <p class="mt-4">
+        <ULink to="/learn/tunedeck" class="text-sm font-medium text-primary hover:underline">
+          Read the Tunedeck guide →
+        </ULink>
+      </p>
     </template>
 
     <ShotStack>

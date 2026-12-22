@@ -30,6 +30,11 @@ defineProps<{ shots: TourShots }>();
         like Sitting unplayed, Forgotten favorites, and Almost finished. Every card tells you why
         it's there, and you can save any shelf you like as a playlist.
       </p>
+      <p class="mt-4">
+        <ULink to="/learn/curate" class="text-sm font-medium text-primary hover:underline">
+          Read the Curate guide →
+        </ULink>
+      </p>
     </template>
 
     <TourShot :shot="shots.curateDiscover" :alt="SHOT_ALTS['curate-discover']" :sizes="sizes.half" />

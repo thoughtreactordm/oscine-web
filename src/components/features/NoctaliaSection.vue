@@ -25,6 +25,11 @@ defineProps<{ shots: TourShots }>();
         Surfaces, text, and the supporting colors follow your desktop. The accent stays with your
         theme, or with the album art if you've set it to follow.
       </p>
+      <p class="mt-4">
+        <ULink to="/learn/themes" class="text-sm font-medium text-primary hover:underline">
+          Read the Noctalia setup guide →
+        </ULink>
+      </p>
     </template>
 
     <TourShot :shot="shots.themeNoctalia" :alt="SHOT_ALTS['theme-noctalia']" :sizes="sizes.half" />

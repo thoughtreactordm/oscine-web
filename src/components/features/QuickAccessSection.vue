@@ -38,6 +38,14 @@ defineProps<{ shots: TourShots }>();
         equalizer's on switch and your saved presets right there too.
       </p>
       <p class="mt-4">A set of global shortcuts covers playback and navigation.</p>
+      <p class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+        <ULink to="/learn/quick-access" class="text-sm font-medium text-primary hover:underline">
+          Read the Quick access guide →
+        </ULink>
+        <ULink to="/learn/keyboard" class="text-sm font-medium text-primary hover:underline">
+          Keyboard &amp; shortcuts →
+        </ULink>
+      </p>
     </template>
 
     <ShotStack>

@@ -21,6 +21,11 @@ defineProps<{ shots: TourShots }>();
         are kept apart from your music, so episodes never turn up in your library, your searches,
         or your ReplayGain.
       </p>
+      <p class="mt-4">
+        <ULink to="/learn/podcasts" class="text-sm font-medium text-primary hover:underline">
+          Read the Podcasts guide →
+        </ULink>
+      </p>
     </template>
 
     <TourShot :shot="shots.podcasts" :alt="SHOT_ALTS.podcasts" :sizes="sizes.half" />

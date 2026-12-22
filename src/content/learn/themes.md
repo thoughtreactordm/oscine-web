@@ -9,7 +9,7 @@ Everything here lives in Settings → Theme.
 
 ## Mode and theme
 
-**Mode** is **Match system**, **Light**, or **Dark**. Then pick a theme. Each one comes in both light and dark.
+**Mode** is **Match system**, **Light**, or **Dark** (you can also put a quick light/dark toggle in the title bar from Settings → Window & Startup). Then pick a theme. Each one comes in both light and dark.
 
 - **Oscine:** warm amber on taupe. The house look.
 - **Nocturne:** cold verdigris on a blue-shifted gray.
@@ -23,7 +23,7 @@ Turn it on and the accent follows the cover of whatever is playing. It only driv
 
 ## Noctalia on Linux
 
-If your Linux desktop runs Noctalia, Oscine can match it. Set **Color source** to **Noctalia desktop** (the other choice is **Oscine theme**). **Set up Noctalia** installs Oscine's template into Noctalia, so every color scheme change on your desktop reaches Oscine. Noctalia supplies the surfaces, text, and supporting colors. The accent still comes from your theme, or from the cover when **Reactive color** is on.
+If your Linux desktop runs Noctalia, Oscine can match it. Set **Color source** to **Noctalia desktop** (the other choice is **Oscine theme**). **Set up…** installs Oscine's template into Noctalia, so every color scheme change on your desktop reaches Oscine. Noctalia supplies the surfaces, text, and supporting colors. The accent still comes from your theme, or from the cover when **Reactive color** is on.
 
 <!-- shot: theme-noctalia -->
 

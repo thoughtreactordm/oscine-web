@@ -26,6 +26,11 @@ defineProps<{ shots: TourShots }>();
         library as soon as it's done. Turn on verify to rip every track twice and compare, and if a
         rip gets interrupted you can pick it back up where it stopped.
       </p>
+      <p class="mt-4">
+        <ULink to="/learn/cd-ripping" class="text-sm font-medium text-primary hover:underline">
+          Read the CD ripping guide →
+        </ULink>
+      </p>
     </template>
 
     <TourShot :shot="shots.toolsCdrip" :alt="SHOT_ALTS['tools-cdrip']" :sizes="sizes.half" />

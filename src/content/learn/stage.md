@@ -21,11 +21,11 @@ Oscine looks for lyrics in three places, in this order:
 
 A small label beside the lyrics tells you which one it used: **from .lrc sidecar**, **from file tags**, or **from LRCLIB**.
 
-Move the pointer to the top-right corner of the Stage and you'll find **Show lyrics** / **Hide lyrics**. To turn them off for good, switch off **Lyrics on the Now Playing view** in Settings → Interface. The lyrics column needs some room, so it's left out when the window is very narrow.
+Move the pointer to the top-right corner of the Stage and you'll find **Show lyrics** / **Hide lyrics**. To turn them off for good, switch off **Lyrics on the Now Playing view** in Settings → Now Playing. The lyrics column needs some room, so it's left out when the window is very narrow.
 
 ## Visualizers
 
-A visualizer takes over the backdrop and moves the record up into the corner, with the lyrics still beside it. To turn one on, use **Show visualizer** in the top-right corner, press **Ctrl+Shift+V**, or switch on **Visualizer on the Now Playing view** in Settings → Interface.
+A visualizer takes over the backdrop and moves the record up into the corner, with the lyrics still beside it. To turn one on, use **Show visualizer** in the top-right corner, press **Ctrl+Shift+V**, or switch on **Visualizer on the Now Playing view** in Settings → Now Playing.
 
 <!-- shot: stage-visualizer -->
 
@@ -55,7 +55,7 @@ Move the pointer near the top of the Stage while a visualizer is showing and a s
 
 The command palette has **Toggle visualizer**, **Next visualizer**, **Previous visualizer**, and **Visualizer:** followed by an effect name to jump straight to it. Those work from any tab, so you can set up the Stage before you go there.
 
-If you'd like a change with every song, set **Change visualizer on track change** in Settings → Interface to **Next effect on each track** or **Random effect on each track**. Random never picks the effect that's already showing. The default is **Keep the current effect**.
+If you'd like a change with every song, set **Change visualizer on track change** in Settings → Now Playing to **Next effect on each track** or **Random effect on each track**. Random never picks the effect that's already showing. The default is **Keep the current effect**.
 
 ### Tuning an effect
 
@@ -65,7 +65,7 @@ The same bar at the top has **Tune this effect**. Each effect has its own slider
 
 ### Quality and graphics
 
-**Visualizer quality** in Settings → Interface has three choices. **Automatic**, the default, drops to the lower setting when frames start running long. **Low** runs at 30 frames a second, and **High** draws at full resolution and 60 frames a second. The choice belongs to the computer you set it on and isn't part of exported settings.
+**Visualizer quality** in Settings → Now Playing has three choices. **Automatic**, the default, drops to the lower setting when frames start running long. **Low** runs at 30 frames a second, and **High** draws at full resolution and 60 frames a second. The choice belongs to the computer you set it on and isn't part of exported settings. A companion **Visual effects** setting in the same section controls the cover wash and **Waveform ribbon** along the bottom of the Stage.
 
 If Oscine can't get WebGL2 from your system, for example because hardware acceleration isn't available, the eight WebGL2 effects drop out of the list and the five 2D ones stay. If the graphics card resets while a WebGL2 effect is running, the cover comes back and a 2D effect takes over until the card recovers. If that happens twice in one session, the WebGL2 effects stay off until you restart Oscine.
 
@@ -79,9 +79,11 @@ If your system is set to reduce motion, the visualizer stays off and the button 
 
 Every effect runs through a flash limiter, and it's always on. It slows down how quickly the picture can brighten, and if it still counts three flashes within a second, it dims the effect until the flashing stops. It reduces flashing but can't promise there will be none, so if flashing light affects you, keep the visualizer off.
 
-## Zen mode
+## Stage options & Zen mode
 
-Zen mode is the Stage on its own. Press **F11** or **Ctrl+Shift+Z**, choose **Toggle Zen mode** in the palette, or tick **Zen mode** in the View menu. You can also put a Zen button in the title bar with **Zen mode button in the title bar** in Settings → Interface.
+Two extras in **Settings → Now Playing** tailor how the Stage behaves during everyday listening: **Merge the player into the Now Playing view** hides the bottom player bar while you're on the Stage and puts playback controls inside the view itself, and **Show Now Playing when idle** switches to the Stage automatically after you leave Oscine untouched while music is playing.
+
+Zen mode is the Stage on its own. Press **F11** or **Ctrl+Shift+Z**, choose **Toggle Zen mode** in the palette, or tick **Zen mode** in the View menu. You can also put a Zen button in the title bar with **Zen mode button in the title bar** in Settings → Window & Startup.
 
 <!-- shot: zen -->
 

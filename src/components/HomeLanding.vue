@@ -159,7 +159,7 @@ const tools = [
     icon: "i-tabler-tags",
     to: "/features/tools#tag-editing",
     description:
-      "Edit nearly every field a file can carry. Your changes wait for review, and Oscine backs up each file before writing to it.",
+      "Edit around forty portable tag fields right in the app. Your changes wait for review, and Oscine backs up each file before writing to it.",
   },
   {
     title: "ReplayGain",

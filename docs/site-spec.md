@@ -162,7 +162,7 @@ Every shot starts from `setBaseState()` in `lib/oscine.mjs`: overlays and
 toasts closed, dark Oscine theme, no token overrides, Reactive color off, EQ
 off, visualizer off at automatic quality, agent access off, Oscine color
 source, ReplayGain job read back from the app, Year column hidden, sorted by
-artist, library route. The capture lead plays about 1:10 in at 70% volume with
+artist, collections route. The capture lead plays about 1:10 in at 70% volume with
 a queue behind it, seeded once per run by `ensureCaptureState()` (listens,
 playlists and favorites from `seed-state.mjs`).
 

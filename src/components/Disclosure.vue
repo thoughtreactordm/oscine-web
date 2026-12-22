@@ -320,10 +320,10 @@
       <p>
         My policy for involving AI in the actual finished Oscine application is fairly reserved. I
         do not have any plans to make Oscine an "AI-driven" or "AI-assisted" application. The extent
-        to which Oscine could interface with an LLM would a opt-in only, MCP server that could be
-        used with an agent to access your library, make playlists, or clean up tags. Oscine will
-        never have some cute little anamorophic chatbot trying to manipulate you into listening to
-        Taylor Swift - I can promise that!
+        to which Oscine interfaces with an LLM is an opt-in-only local MCP server that can be used
+        with an agent to access your library, make playlists, or clean up tags. Oscine will never
+        have some cute little anamorophic chatbot trying to manipulate you into listening to Taylor
+        Swift - I can promise that!
       </p>
 
       <p>I often mark my projects in some place or another with:</p>

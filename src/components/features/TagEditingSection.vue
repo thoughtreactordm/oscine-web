@@ -18,14 +18,19 @@ defineProps<{ shots: TourShots }>();
   >
     <template #description>
       <p>
-        Clean up your tags without leaving the app. The editor covers nearly every field a
-        file can carry, from album artist and composers to sort names, ISRCs, and MusicBrainz IDs.
+        Clean up your tags without leaving the app. The editor covers around forty portable fields,
+        from album artist and composers to sort names, ISRCs, and MusicBrainz IDs.
       </p>
       <p class="mt-4">
         Your edits don't touch the files right away. They're staged in the Tools tab, where you can
         look over every change side by side and pick exactly what gets written. Oscine keeps a
         backup of each original until the write checks out, and puts it back if anything doesn't
         match.
+      </p>
+      <p class="mt-4">
+        <ULink to="/learn/tools" class="text-sm font-medium text-primary hover:underline">
+          Read the Tag editing guide →
+        </ULink>
       </p>
     </template>
 

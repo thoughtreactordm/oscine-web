@@ -19,6 +19,9 @@ html {
 
 html.dark {
   --ui-container: 72rem;
+  /* Override Nuxt UI's default neutral-500 (#7c6d67, 3.35–3.54:1) so dimmed
+   * text clears WCAG 2.1 AA (4.5:1) against both --ui-bg and --ui-bg-elevated. */
+  --ui-text-dimmed: oklch(65% 0.016 42);
 }
 
 html.lightbox-open {

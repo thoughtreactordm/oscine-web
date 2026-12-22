@@ -25,6 +25,11 @@ defineProps<{ shots: TourShots }>();
         You can also let the accent color follow the album art of whatever's playing. An accent you
         set by hand in the editor always takes priority.
       </p>
+      <p class="mt-4">
+        <ULink to="/learn/themes" class="text-sm font-medium text-primary hover:underline">
+          Read the Themes guide →
+        </ULink>
+      </p>
     </template>
 
     <template #body>
@@ -44,7 +49,7 @@ defineProps<{ shots: TourShots }>();
             :alt="SHOT_ALTS['theme-nocturne']"
             :sizes="sizes.trio"
           />
-          <figcaption class="mt-2.5 text-sm text-muted">Nocturne</figcaption>
+          <figcaption class="mt-2.5 text-sm text-muted">Nocturne dark</figcaption>
         </figure>
         <figure class="min-w-0 sm:mt-8">
           <TourShot

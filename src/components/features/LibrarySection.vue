@@ -23,12 +23,18 @@ defineProps<{ shots: TourShots }>();
         search amongst them using an instant search function.
       </p>
       <p class="mt-4">
-        With source lists breaking tracks down by Genre/Tag, Artists, and Albums you can quickly
-        scour through your collection and find just the right tunes to queue up.
+        In the <strong>Collections</strong> view, source lists break tracks down by Genres &amp;
+        Tags, Artists, and Albums so you can quickly scour your library and queue up the right
+        tunes.
       </p>
       <p class="mt-4">
         With the <strong>Songs</strong> list, take full control over which data columns you want to
         display, sort by, their position in the table, and more.
+      </p>
+      <p class="mt-4">
+        <ULink to="/learn/library" class="text-sm font-medium text-primary hover:underline">
+          Read the Library guide →
+        </ULink>
       </p>
     </template>
 

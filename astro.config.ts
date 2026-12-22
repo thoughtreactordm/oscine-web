@@ -30,7 +30,7 @@ function bloom(): Plugin {
 }
 
 export default defineConfig({
-  site: 'https://oscine.app',
+  site: 'https://www.oscine.app',
   output: 'static',
   adapter: vercel({
     webAnalytics: {
